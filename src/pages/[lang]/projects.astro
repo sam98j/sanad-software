@@ -1,0 +1,145 @@
+---
+import Base from "../../layouts/Base.astro";
+import { projects } from "../../data/projects";
+import { path, type Lang } from "../../data/site";
+
+const { lang } = Astro.params as { lang: Lang };
+const c = projects[lang];
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "ar" } }];
+}
+---
+
+<Base lang={lang} page="projects">
+  <div data-filter-group>
+    <!-- Header + filters -->
+    <section class="py-section md:py-section-lg bg-light-surface">
+      <div
+        class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-lg"
+      >
+        <span
+          class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+        >
+          {c.header.badge}
+        </span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+          {c.header.title}
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+          {c.header.description}
+        </p>
+
+        <div
+          class="inline-flex flex-wrap justify-center items-center gap-gutter-xs"
+          role="group"
+          aria-label={lang === "ar" ? "صفِّ المشاريع حسب الفئة" : "Filter projects by category"}
+        >
+          {
+            c.header.filters.map((filter, i) => (
+              <button
+                type="button"
+                data-filter={filter.key}
+                aria-pressed={i === 0 ? "true" : "false"}
+                class:list={[
+                  "px-gutter-lg py-2 rounded-full font-label text-label-lg transition-colors duration-[120ms]",
+                  i === 0
+                    ? "bg-light-primary text-light-on-primary"
+                    : "bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface",
+                ]}
+              >
+                {filter.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Project cards -->
+    <section class="pb-section md:pb-section-lg bg-light-surface">
+      <div
+        class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"
+      >
+        {
+          c.cards.map((card) => (
+            <article
+              data-category={card.filter}
+              class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md text-start"
+            >
+              <div class="flex flex-col gap-gutter-md">
+                <img
+                  src={card.image}
+                  alt={card.alt}
+                  width="512"
+                  height="382"
+                  loading="lazy"
+                  class="w-full h-48 object-cover rounded-lg"
+                />
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                    {card.category}
+                  </span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
+                    {card.metric}
+                  </span>
+                </div>
+                <h2 class="font-headline text-title-lg text-light-on-surface">{card.name}</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  {card.description}
+                </p>
+              </div>
+              <div class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-md">
+                {card.stats.map((stat) => (
+                  <div>
+                    <p
+                      class:list={[
+                        "font-headline text-title-lg tabular-nums",
+                        stat.tone === "blue" ? "text-light-primary" : "text-success",
+                      ]}
+                    >
+                      {stat.value}
+                    </p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <!-- Client quote -->
+  <section
+    class="py-section md:py-section-lg bg-light-primary-container text-light-on-surface border-y border-light-outline-variant"
+  >
+    <div
+      class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-md"
+    >
+      <span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span>
+      <blockquote class="font-headline text-headline-md text-light-on-surface text-balance">
+        “{c.quote.text}”
+      </blockquote>
+      <p class="font-body text-body-md text-light-on-surface-variant">{c.quote.author}</p>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="py-section bg-light-secondary-container text-light-on-secondary-container">
+    <div
+      class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-md"
+    >
+      <h2 class="font-display text-display-md-mobile md:text-display-md text-balance">
+        {c.cta.title}
+      </h2>
+      <a
+        href={path(lang, "pricing")}
+        class="inline-flex items-center justify-center px-gutter-xl py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-tertiary transition-colors duration-[120ms]"
+      >
+        {c.cta.button}
+      </a>
+    </div>
+  </section>
+</Base>

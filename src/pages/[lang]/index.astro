@@ -1,0 +1,418 @@
+---
+import Base from "../../layouts/Base.astro";
+import { home } from "../../data/home";
+import { path, type Lang } from "../../data/site";
+
+const { lang } = Astro.params as { lang: Lang };
+const c = home[lang];
+const t = c.hero.showcase;
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "ar" } }];
+}
+---
+
+<Base lang={lang} page="">
+  <!-- Centered editorial hero -->
+  <section class="py-section md:py-section-lg bg-light-surface">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col items-center text-center gap-gutter-lg"
+    >
+      <h1
+        class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface max-w-4xl text-balance"
+      >
+        {c.hero.titleLead}{" "}
+        <span
+          class="inline-flex items-center justify-center align-middle px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container mx-1"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
+        </span>{" "}
+        {c.hero.titleMid}{" "}
+        <span
+          class="inline-flex items-center justify-center align-middle px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary mx-1"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span>
+        </span>{" "}
+        {c.hero.titleTail}
+      </h1>
+
+      <p
+        class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty"
+      >
+        {c.hero.description}
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+        <a
+          href={path(lang, "projects")}
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg transition-colors duration-[120ms] hover:bg-accent"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">apps</span>
+          <span>{c.hero.primaryCta}</span>
+        </a>
+        <a
+          href={path(lang, "services")}
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-[120ms] hover:bg-light-tertiary"
+        >
+          <span>{c.hero.secondaryCta}</span>
+        </a>
+      </div>
+
+      <div
+        class="flex flex-wrap items-center justify-center gap-gutter-lg font-body text-body-sm text-light-on-surface-variant"
+      >
+        {
+          c.hero.trust.map((item) => (
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-success" aria-hidden="true">
+                {item.icon}
+              </span>
+              <span>{item.label}</span>
+            </span>
+          ))
+        }
+      </div>
+
+      <!-- Production track record -->
+      <div class="w-full max-w-5xl mt-gutter-md relative">
+        <div
+          class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md md:p-gutter-lg shadow-sm text-start"
+        >
+          <div
+            class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant"
+          >
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+              <span class="font-label text-label-lg text-light-on-surface">{t.title}</span>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" dir="ltr">
+              {t.years}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg pt-gutter-lg items-center">
+            <div
+              class="lg:col-span-5 bg-light-secondary-container text-light-on-secondary-container rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-sm"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase tracking-wider">{t.statLabel}</span>
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums whitespace-nowrap"
+                >
+                  {t.sla}
+                </span>
+              </div>
+              <p class="font-display text-display-md-mobile md:text-display-md tabular-nums">
+                {t.bigStat}
+              </p>
+              <div
+                class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-on-secondary-container/15"
+              >
+                {
+                  t.subStats.map((stat) => (
+                    <div>
+                      <p class="font-headline text-title-lg tabular-nums">{stat.value}</p>
+                      <p class="font-body text-body-sm">{stat.label}</p>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              {
+                t.projects.map((project) => (
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+                    <div class="text-start">
+                      <p class="font-title text-title-md text-light-on-surface">{project.name}</p>
+                      <p class="font-mono text-mono-md text-light-on-surface-variant">
+                        {project.meta}
+                      </p>
+                    </div>
+                    <span
+                      class:list={[
+                        "px-3 py-1 rounded-full font-label text-label-sm whitespace-nowrap",
+                        project.tone === "green"
+                          ? "bg-light-tertiary-container text-light-on-tertiary-container"
+                          : "bg-light-secondary-container text-light-on-secondary-container",
+                      ]}
+                    >
+                      {project.badge}
+                    </span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack strip -->
+  <section class="py-section bg-light-surface-container-low border-y border-light-outline-variant">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col items-center gap-gutter-lg text-center"
+    >
+      <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+        {c.stack.label}
+      </span>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md w-full">
+        {
+          c.stack.items.map((item) => (
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-gutter-md py-gutter-md flex flex-col items-center gap-1">
+              <span class="font-title text-title-md text-light-on-surface"><bdi>{item.name}</bdi></span>
+              <span class="font-label text-label-sm text-light-primary"><bdi>{item.sub}</bdi></span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Company projects -->
+  <section
+    id="projects"
+    class="py-section md:py-section-lg bg-light-primary-container text-light-on-surface border-b border-light-outline-variant"
+  >
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col items-center text-center gap-gutter-sm max-w-2xl mx-auto">
+        <span
+          class="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm"
+        >
+          {c.projects.badge}
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-balance">
+          {c.projects.title}
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {c.projects.description}
+        </p>
+      </div>
+
+      <div data-tab-group class="flex flex-col items-center gap-gutter-lg">
+        <div
+          role="tablist"
+          aria-label={lang === "ar" ? "فئات مشاريع الشركة" : "Company project categories"}
+          class="inline-flex flex-wrap justify-center items-center gap-gutter-xs p-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant"
+        >
+          {
+            c.projects.tabs.map((tab, i) => (
+              <button
+                role="tab"
+                type="button"
+                data-tab
+                id={`home-tab-${i}`}
+                aria-controls={`home-panel-${i}`}
+                aria-selected={i === 0 ? "true" : "false"}
+                tabindex={i === 0 ? 0 : -1}
+                class:list={[
+                  "inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full font-label text-label-lg transition-colors duration-[120ms]",
+                  i === 0
+                    ? "bg-light-secondary-container text-light-on-secondary-container"
+                    : "text-light-on-surface-variant hover:text-light-primary",
+                ]}
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">{tab.icon}</span>
+                <span>{tab.label}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Panel 1: featured grid -->
+        <div
+          role="tabpanel"
+          id="home-panel-0"
+          aria-labelledby="home-tab-0"
+          tabindex="0"
+          data-panel
+          class="w-full grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"
+        >
+          {
+            c.projects.cards.map((card) => (
+              <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <img
+                    src={card.image}
+                    alt={card.alt}
+                    width="512"
+                    height="382"
+                    loading="lazy"
+                    class="w-full h-48 object-cover rounded-lg"
+                  />
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                      {card.category}
+                    </span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
+                      {card.metric}
+                    </span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">{card.name}</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    {card.description}
+                  </p>
+                </div>
+                <a
+                  href={path(lang, "projects")}
+                  class="font-label text-label-lg text-light-primary inline-flex items-center gap-1 hover:underline w-fit"
+                >
+                  <span>{lang === "ar" ? "تفاصيل المشروع" : "Inspect project"}</span>
+                  <span class="material-symbols-outlined rtl-flip" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+
+        <!-- Panels 2 & 3: spotlights -->
+        {
+          c.projects.spotlights.map((spot, i) => (
+            <div
+              role="tabpanel"
+              id={`home-panel-${i + 1}`}
+              aria-labelledby={`home-tab-${i + 1}`}
+              tabindex="0"
+              data-panel
+              hidden
+              class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
+            >
+              <div class="lg:col-span-6 flex flex-col gap-gutter-md text-start">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">
+                  {spot.eyebrow}
+                </span>
+                <h3 class="font-headline text-headline-md text-light-on-surface">{spot.title}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  {spot.description}
+                </p>
+                <a
+                  href={path(lang, "projects")}
+                  class="font-label text-label-lg text-light-primary inline-flex items-center gap-1 hover:underline w-fit"
+                >
+                  <span>{spot.link}</span>
+                  <span class="material-symbols-outlined rtl-flip" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </a>
+              </div>
+              <div class="lg:col-span-6">
+                <img
+                  src={spot.image}
+                  alt={spot.alt}
+                  width="512"
+                  height="382"
+                  loading="lazy"
+                  class="w-full h-64 md:h-72 object-cover rounded-lg"
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="text-center">
+        <a
+          href={path(lang, "projects")}
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors duration-[120ms]"
+        >
+          <span>{c.projects.browseAll}</span>
+          <span class="material-symbols-outlined rtl-flip" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery process -->
+  <section class="py-section bg-light-surface">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl text-start">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary">
+            {c.process.eyebrow}
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            {c.process.title}
+          </h2>
+        </div>
+        <a
+          href={path(lang, "services")}
+          class="font-label text-label-lg text-light-primary inline-flex items-center gap-1 hover:underline w-fit"
+        >
+          <span>{c.process.link}</span>
+          <span class="material-symbols-outlined rtl-flip" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div
+        class="overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm"
+      >
+        <table class="w-full text-start border-collapse min-w-[640px]">
+          <thead>
+            <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+              {
+                c.process.headers.map((header) => (
+                  <th class="py-3.5 px-gutter-lg font-label text-label-lg text-light-on-surface text-start">
+                    {header}
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody
+            class="divide-y divide-light-outline-variant font-body text-body-sm text-light-on-surface-variant"
+          >
+            {
+              c.process.rows.map((row, i) => (
+                <tr>
+                  <td class="py-3.5 px-gutter-lg font-medium text-light-on-surface">{row.phase}</td>
+                  <td class="py-3.5 px-gutter-lg">{row.deliverables}</td>
+                  <td class="py-3.5 px-gutter-lg font-mono text-mono-md tabular-nums whitespace-nowrap">
+                    {row.timeline}
+                  </td>
+                  <td class="py-3.5 px-gutter-lg">
+                    <span
+                      class:list={[
+                        "px-3 py-1 rounded-full font-label text-label-sm whitespace-nowrap",
+                        i === 1
+                          ? "bg-light-secondary-container text-light-on-secondary-container"
+                          : "bg-light-tertiary-container text-light-on-tertiary-container",
+                      ]}
+                    >
+                      {row.status}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section
+    id="contact-cta"
+    class="py-section md:py-section-lg bg-light-secondary-container text-light-on-secondary-container"
+  >
+    <div
+      class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-md"
+    >
+      <h2 class="font-display text-display-md-mobile md:text-display-md text-balance">
+        {c.cta.title}
+      </h2>
+      <p class="font-body text-body-lg max-w-xl text-pretty">{c.cta.description}</p>
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+        <a
+          href={path(lang, "pricing")}
+          class="inline-flex items-center justify-center px-gutter-xl py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-tertiary transition-colors duration-[120ms]"
+        >
+          {c.cta.button}
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,78 @@
+# ScriptCore — company website
+
+Bilingual (English / Arabic) marketing site for a software company, built from the
+Stitch project **“Software Company Responsive Website”**.
+
+- **Framework:** Astro 5 (static output, zero client JS except small interactions)
+- **Styling:** Tailwind CSS 4 with design tokens in `src/styles/global.css`
+- **Languages:** `/en/…` and `/ar/…`, full RTL support
+- **Fonts:** Outfit + Instrument Sans (Latin), IBM Plex Sans Arabic (Arabic), Source Code Pro (mono)
+
+## Getting started
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static output in dist/
+npm run preview  # preview the production build
+```
+
+## Pages
+
+| Path | Page |
+|---|---|
+| `/en/`, `/ar/` | Home |
+| `/en/services/`, `/ar/services/` | Services |
+| `/en/pricing/`, `/ar/pricing/` | Pricing |
+| `/en/projects/`, `/ar/projects/` | Projects |
+| `/` | Redirects to `/en/` |
+| `/404.html` | Not found |
+
+## Editing content
+
+All copy lives in plain typed objects, one per page, each with an `en` and an `ar`
+version of the same shape:
+
+```
+src/data/site.ts      brand, nav, footer, contact details, page metadata
+src/data/home.ts      hero, stack, project cards, process table, CTA
+src/data/services.ts  service tabs and delivery steps
+src/data/pricing.ts   tiers, prices, comparison table
+src/data/projects.ts  case-study cards, quote, CTA
+```
+
+Add or change a string in both `en` and `ar`; the pages pick it up automatically.
+Prices are switched client-side by `data-price-monthly` / `data-price-quarterly`
+attributes in `src/pages/[lang]/pricing.astro`.
+
+## Placeholders to replace
+
+- Company name `ScriptCore` and the domain `https://scriptcore.dev` — `src/data/site.ts`
+- Email `hello@scriptcore.dev` and phone `(800) 555-0194` — `src/data/site.ts`
+- Project names, metrics and the client quote are sample content — `src/data/home.ts`, `src/data/projects.ts`
+- Project screenshots in `public/images/` — replace with real product shots
+- Pricing figures are illustrative — `src/data/pricing.ts`
+
+## Structure
+
+```
+src/
+├─ layouts/Base.astro       <html lang dir>, SEO, hreflang, fonts, interactions
+├─ components/Header.astro  nav, language switcher, mobile drawer
+├─ components/Footer.astro
+├─ pages/[lang]/*.astro     one file per page, rendered for en + ar
+├─ pages/404.astro
+├─ data/                    bilingual content
+└─ styles/global.css        design tokens + base styles
+public/
+├─ favicon.svg
+├─ images/                  project imagery
+├─ robots.txt
+└─ sitemap.xml
+```
+
+## Deploying
+
+The build is fully static. Deploy `dist/` to Netlify, Vercel, Cloudflare Pages or
+any static host. Set the build command to `npm run build` and the output
+directory to `dist`.

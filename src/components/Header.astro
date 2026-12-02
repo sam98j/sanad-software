@@ -1,0 +1,124 @@
+---
+import { nav, otherLang, path, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+  page: "" | "services" | "pricing" | "projects";
+}
+
+const { lang, page } = Astro.props;
+const t = nav[lang];
+const swap = otherLang(lang);
+const swapHref = path(swap, page);
+
+const items = [
+  { key: "", label: t.home },
+  { key: "services", label: t.services },
+  { key: "pricing", label: t.pricing },
+  { key: "projects", label: t.projects },
+] as const;
+---
+
+<header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+  <div
+    class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md"
+  >
+    <a
+      href={path(lang)}
+      class="flex items-center gap-gutter-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+      aria-label={lang === "ar" ? "ScriptCore — الصفحة الرئيسية" : "ScriptCore — Home"}
+    >
+      <span
+        class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">code_blocks</span>
+      </span>
+      <span class="font-headline text-title-lg text-light-on-surface">ScriptCore</span>
+    </a>
+
+    <nav aria-label={lang === "ar" ? "التنقل الرئيسي" : "Primary navigation"} class="hidden lg:flex items-center gap-gutter-xl">
+      {
+        items.map((item) => (
+          <a
+            href={path(lang, item.key)}
+            aria-current={page === item.key ? "page" : undefined}
+            class:list={[
+              "font-label text-label-lg py-1 border-b-2 transition-colors duration-[120ms]",
+              page === item.key
+                ? "text-light-primary border-light-primary"
+                : "text-light-on-surface-variant border-transparent hover:text-light-primary",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+      <a
+        href={path(lang, "projects")}
+        class="hidden md:inline-block font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-[120ms]"
+      >
+        {t.viewProjects}
+      </a>
+
+      <a
+        href={path(lang, "pricing")}
+        class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-[120ms] hover:bg-light-tertiary"
+      >
+        {t.startProject}
+      </a>
+
+      <a
+        href={swapHref}
+        hreflang={swap}
+        lang={swap}
+        aria-label={`${t.language}: ${swap === "ar" ? "العربية" : "English"}`}
+        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-variant transition-colors duration-[120ms]"
+      >
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+        <span>{swap === "ar" ? "العربية" : "EN"}</span>
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label={t.menu}
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant transition-colors duration-[120ms]"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-lg"
+  >
+    <nav aria-label={lang === "ar" ? "تنقل الجوال" : "Mobile navigation"} class="flex flex-col gap-gutter-md">
+      {
+        items.map((item) => (
+          <a
+            href={path(lang, item.key)}
+            aria-current={page === item.key ? "page" : undefined}
+            class:list={[
+              "font-label text-label-lg py-1",
+              page === item.key ? "text-light-primary" : "text-light-on-surface-variant",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={path(lang, "pricing")}
+        class="mt-gutter-xs inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg"
+      >
+        {t.startProject}
+      </a>
+    </nav>
+  </div>
+</header>

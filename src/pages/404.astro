@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  lang="en"
+  title="404 — Page not found | ScriptCore"
+  description="The page you are looking for could not be found."
+>
+  <section class="py-section md:py-section-lg bg-light-surface">
+    <div
+      class="max-w-3xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-md"
+    >
+      <span class="font-mono text-mono-md text-light-primary">404</span>
+      <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+        Page not found
+      </h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant">
+        The page you are looking for could not be found.
+      </p>
+      <p class="font-body text-body-lg text-light-on-surface-variant" dir="rtl" lang="ar">
+        الصفحة التي تبحث عنها غير موجودة.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+        <a
+          href="/en/"
+          class="inline-flex items-center justify-center px-gutter-xl py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-tertiary transition-colors duration-[120ms]"
+        >
+          Back to home
+        </a>
+        <a
+          href="/ar/"
+          class="inline-flex items-center justify-center px-gutter-xl py-3.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:bg-accent transition-colors duration-[120ms]"
+        >
+          العودة للرئيسية
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

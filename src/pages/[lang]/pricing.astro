@@ -1,0 +1,179 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pricing } from "../../data/pricing";
+import { site, type Lang } from "../../data/site";
+
+const { lang } = Astro.params as { lang: Lang };
+const c = pricing[lang];
+const mailto = (subject: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "ar" } }];
+}
+---
+
+<Base lang={lang} page="pricing">
+  <!-- Header + billing interval -->
+  <section class="py-section md:py-section-lg bg-light-surface">
+    <div
+      class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-lg"
+    >
+      <span
+        class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+      >
+        {c.header.badge}
+      </span>
+      <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+        {c.header.title}
+      </h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+        {c.header.description}
+      </p>
+
+      <div
+        data-billing-group
+        class="inline-flex items-center gap-gutter-xs p-1.5 rounded-full bg-light-surface-container border border-light-outline-variant w-fit"
+        role="group"
+        aria-label={lang === "ar" ? "دورة الفوترة" : "Billing interval"}
+      >
+        <button
+          type="button"
+          data-billing="quarterly"
+          aria-pressed="true"
+          class="px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-[120ms]"
+        >
+          {c.header.quarterly}
+        </button>
+        <button
+          type="button"
+          data-billing="monthly"
+          aria-pressed="false"
+          class="px-gutter-lg py-2 rounded-full text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface transition-colors duration-[120ms]"
+        >
+          {c.header.monthly}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tiers -->
+  <section id="pricing-tiers" class="pb-section md:pb-section-lg bg-light-surface">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch"
+    >
+      {
+        c.tiers.map((tier) => (
+          <article
+            class:list={[
+              "h-full rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg text-start",
+              tier.featured
+                ? "bg-light-primary-container text-light-on-surface border-2 border-light-primary"
+                : "bg-light-surface-container-lowest border border-light-outline-variant",
+            ]}
+          >
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-light-on-surface">{tier.name}</h2>
+                  {tier.badge && (
+                    <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">
+                      {tier.badge}
+                    </span>
+                  )}
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">{tier.tagline}</p>
+              </header>
+
+              <div class="flex items-baseline gap-gutter-xs flex-wrap">
+                <span
+                  data-price-monthly={tier.monthly}
+                  data-price-quarterly={tier.quarterly}
+                  class:list={[
+                    "font-display text-display-md-mobile md:text-display-md tabular-nums",
+                    tier.featured ? "text-light-primary" : "text-light-on-surface",
+                  ]}
+                >
+                  {tier.quarterly}
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">
+                  {tier.priceSuffix}
+                </span>
+              </div>
+
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant font-body text-body-sm text-light-on-surface">
+                {tier.features.map((feature) => (
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-success shrink-0" aria-hidden="true">
+                      check_circle
+                    </span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-light-outline-variant">
+              <a
+                href={mailto(tier.name)}
+                class:list={[
+                  "w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full font-label text-label-lg transition-colors duration-[120ms]",
+                  tier.featured
+                    ? "bg-light-primary text-light-on-primary hover:bg-light-tertiary"
+                    : "bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-variant",
+                ]}
+              >
+                {tier.cta}
+              </a>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Comparison matrix -->
+  <section class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
+      <h2 class="font-headline text-headline-md text-light-on-surface text-start">
+        {c.comparison.title}
+      </h2>
+      <div
+        class="overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-xl"
+      >
+        <table class="w-full text-start border-collapse min-w-[600px]">
+          <thead>
+            <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+              {
+                c.comparison.headers.map((header, i) => (
+                  <th
+                    class:list={[
+                      "py-3.5 px-gutter-lg font-label text-label-lg text-start",
+                      i === 2 ? "text-light-primary" : "text-light-on-surface",
+                    ]}
+                  >
+                    {header}
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody
+            class="divide-y divide-light-outline-variant font-body text-body-sm text-light-on-surface-variant"
+          >
+            {
+              c.comparison.rows.map((row) => (
+                <tr>
+                  <td class="py-3.5 px-gutter-lg text-light-on-surface font-medium">{row.label}</td>
+                  {row.values.map((value) => (
+                    <td class="py-3.5 px-gutter-lg">{value}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>

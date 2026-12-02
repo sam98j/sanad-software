@@ -1,0 +1,167 @@
+export type Lang = "en" | "ar";
+
+export const languages: Record<Lang, string> = {
+  en: "English",
+  ar: "العربية",
+};
+
+export const otherLang = (lang: Lang): Lang => (lang === "en" ? "ar" : "en");
+
+export const dir = (lang: Lang) => (lang === "ar" ? "rtl" : "ltr");
+
+/** Locale-aware path helper: path("ar", "services") -> "/ar/services/" */
+export const path = (lang: Lang, page = "") =>
+  `/${lang}/${page ? `${page}/` : ""}`;
+
+export const site = {
+  name: "ScriptCore",
+  url: "https://scriptcore.dev",
+  email: "hello@scriptcore.dev",
+  phone: "(800) 555-0194",
+  phoneHref: "tel:+18005550194",
+};
+
+type NavCopy = {
+  home: string;
+  services: string;
+  pricing: string;
+  projects: string;
+  startProject: string;
+  viewProjects: string;
+  language: string;
+  menu: string;
+  close: string;
+};
+
+export const nav: Record<Lang, NavCopy> = {
+  en: {
+    home: "Home",
+    services: "Services",
+    pricing: "Pricing",
+    projects: "Projects",
+    startProject: "Start a project",
+    viewProjects: "View projects",
+    language: "Language",
+    menu: "Open navigation menu",
+    close: "Close navigation menu",
+  },
+  ar: {
+    home: "الرئيسية",
+    services: "الخدمات",
+    pricing: "الأسعار",
+    projects: "المشاريع",
+    startProject: "ابدأ مشروعك",
+    viewProjects: "عرض المشاريع",
+    language: "اللغة",
+    menu: "افتح قائمة التنقل",
+    close: "أغلق قائمة التنقل",
+  },
+};
+
+type FooterCopy = {
+  blurb: string;
+  badges: string[];
+  servicesTitle: string;
+  services: { label: string; href: string }[];
+  companyTitle: string;
+  company: { label: string; href: string }[];
+  contactTitle: string;
+  contactCta: string;
+  copyright: string;
+  tagline: string;
+};
+
+export const footer: Record<Lang, FooterCopy> = {
+  en: {
+    blurb:
+      "Software engineering & product studio building reliable SaaS platforms, mobile apps, and operational tools.",
+    badges: ["SOC 2 Type II", "HIPAA Ready"],
+    servicesTitle: "Services",
+    services: [
+      { label: "Product Design & UX", href: "services" },
+      { label: "Web & SaaS Systems", href: "services" },
+      { label: "Mobile & Cloud", href: "services" },
+    ],
+    companyTitle: "Company",
+    company: [
+      { label: "Company Projects", href: "projects" },
+      { label: "Engagement Pricing", href: "pricing" },
+      { label: "Engineering Stack", href: "" },
+    ],
+    contactTitle: "Get in Touch",
+    contactCta: "Start a project",
+    copyright: "© 2026 ScriptCore Systems, Inc. All rights reserved.",
+    tagline: "Custom Software & Cloud Engineering",
+  },
+  ar: {
+    blurb:
+      "استوديو هندسة برمجيات ومنتجات يبني منصات SaaS وتطبيقات جوال وأدوات تشغيلية موثوقة.",
+    badges: ["SOC 2 Type II", "جاهزون لـ HIPAA"],
+    servicesTitle: "الخدمات",
+    services: [
+      { label: "تصميم المنتج وتجربة المستخدم", href: "services" },
+      { label: "أنظمة الويب وSaaS", href: "services" },
+      { label: "الجوال والسحابة", href: "services" },
+    ],
+    companyTitle: "الشركة",
+    company: [
+      { label: "مشاريع الشركة", href: "projects" },
+      { label: "أسعار التعاقد", href: "pricing" },
+      { label: "حزمة الهندسة", href: "" },
+    ],
+    contactTitle: "تواصل معنا",
+    contactCta: "ابدأ مشروعك",
+    copyright: "© 2026 ScriptCore Systems, Inc. جميع الحقوق محفوظة.",
+    tagline: "برمجيات مخصّصة وهندسة سحابية",
+  },
+};
+
+export const meta: Record<
+  Lang,
+  { home: { title: string; description: string }; services: { title: string; description: string }; pricing: { title: string; description: string }; projects: { title: string; description: string } }
+> = {
+  en: {
+    home: {
+      title: "ScriptCore — Custom Software & Product Engineering",
+      description:
+        "ScriptCore is a full-cycle software company building SaaS platforms, mobile apps, and operational systems for healthcare, fintech, and logistics teams.",
+    },
+    services: {
+      title: "Services — ScriptCore",
+      description:
+        "End-to-end software design, engineering, and cloud operations: web & SaaS, mobile apps, cloud architecture, and compliance-ready integrations.",
+    },
+    pricing: {
+      title: "Pricing — ScriptCore",
+      description:
+        "Flexible engagement models for MVPs and scaling teams: fixed-scope MVP squads, dedicated product teams, and enterprise partnerships.",
+    },
+    projects: {
+      title: "Projects — ScriptCore",
+      description:
+        "Software products we have designed, built, and scaled across healthcare, fintech, and mobile logistics.",
+    },
+  },
+  ar: {
+    home: {
+      title: "ScriptCore — برمجيات مخصّصة وهندسة منتجات",
+      description:
+        "ScriptCore شركة برمجيات متكاملة تبني منصات SaaS وتطبيقات جوال وأنظمة تشغيلية لفرق الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
+    },
+    services: {
+      title: "الخدمات — ScriptCore",
+      description:
+        "تصميم وهندسة وتشغيل سحابي متكامل للبرمجيات: الويب وSaaS، تطبيقات الجوال، البنية السحابية، والتكاملات الجاهزة للامتثال.",
+    },
+    pricing: {
+      title: "الأسعار — ScriptCore",
+      description:
+        "نماذج تعاقد مرنة للفرق الناشئة والنامية: فرق MVP بنطاق ثابت، فرق منتج مخصّصة، وشراكات مؤسسية.",
+    },
+    projects: {
+      title: "المشاريع — ScriptCore",
+      description:
+        "منتجات برمجية صمّمناها وبنيناها ووسّعناها في الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
+    },
+  },
+};

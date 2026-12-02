@@ -1,0 +1,98 @@
+---
+import { footer, path, site, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = footer[lang];
+---
+
+<footer class="bg-light-surface border-t border-light-outline-variant py-section">
+  <div
+    class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl"
+  >
+    <div class="md:col-span-4 flex flex-col gap-gutter-md">
+      <a href={path(lang)} class="flex items-center gap-gutter-sm w-fit">
+        <span
+          class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">code_blocks</span>
+        </span>
+        <span class="font-headline text-title-lg text-light-on-surface">ScriptCore</span>
+      </a>
+      <p class="font-body text-body-sm text-light-on-surface-variant max-w-xs">
+        {t.blurb}
+      </p>
+      <div class="flex flex-wrap gap-gutter-xs">
+        {
+          t.badges.map((badge) => (
+            <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+              {badge}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+      <h2 class="font-label text-label-lg text-light-on-surface">{t.servicesTitle}</h2>
+      {
+        t.services.map((link) => (
+          <a
+            href={path(lang, link.href)}
+            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+      <h2 class="font-label text-label-lg text-light-on-surface">{t.companyTitle}</h2>
+      {
+        t.company.map((link) => (
+          <a
+            href={path(lang, link.href)}
+            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+      <h2 class="font-label text-label-lg text-light-on-surface">{t.contactTitle}</h2>
+      <a
+        href={`mailto:${site.email}`}
+        class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+      >
+        {site.email}
+      </a>
+      <a
+        href={site.phoneHref}
+        dir="ltr"
+        class="font-mono text-mono-md text-light-on-surface tabular-nums hover:text-light-primary w-fit"
+      >
+        {site.phone}
+      </a>
+      <a
+        href={path(lang, "pricing")}
+        class="mt-gutter-xs inline-flex w-fit items-center gap-1 font-label text-label-lg text-light-primary hover:underline"
+      >
+        {t.contactCta}
+        <span class="material-symbols-outlined text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <div
+    class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm"
+  >
+    <p class="font-body text-body-sm text-light-on-surface-variant">{t.copyright}</p>
+    <p class="font-body text-body-sm text-light-on-surface-variant">{t.tagline}</p>
+  </div>
+</footer>

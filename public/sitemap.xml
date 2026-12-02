@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://scriptcore.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scriptcore.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://scriptcore.dev/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scriptcore.dev/en/"/>
+  </url>
+  <url>
+    <loc>https://scriptcore.dev/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scriptcore.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://scriptcore.dev/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scriptcore.dev/en/"/>
+  </url>
+  <url>
+    <loc>https://scriptcore.dev/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scriptcore.dev/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://scriptcore.dev/ar/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scriptcore.dev/en/services/"/>
+  </url>
+  <url>
+    <loc>https://scriptcore.dev/ar/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scriptcore.dev/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://scriptcore.dev/ar/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scriptcore.dev/en/services/"/>
+  </url>
+  <url>
+    <loc>https://scriptcore.dev/en/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scriptcore.dev/en/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://scriptcore.dev/ar/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scriptcore.dev/en/pricing/"/>
+  </url>
+  <url>
+    <loc>https://scriptcore.dev/ar/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scriptcore.dev/en/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://scriptcore.dev/ar/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scriptcore.dev/en/pricing/"/>
+  </url>
+  <url>
+    <loc>https://scriptcore.dev/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scriptcore.dev/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://scriptcore.dev/ar/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scriptcore.dev/en/projects/"/>
+  </url>
+  <url>
+    <loc>https://scriptcore.dev/ar/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scriptcore.dev/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://scriptcore.dev/ar/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scriptcore.dev/en/projects/"/>
+  </url>
+</urlset>
