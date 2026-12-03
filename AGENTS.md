@@ -60,7 +60,7 @@ CONTRIBUTING.md             branch, commit, PR and release workflow
 vitest.config.ts            unit test config
 playwright.config.ts        E2E config (build + preview on :4322)
 tsconfig.json               Astro strict TypeScript config
-public/                     favicon, images, robots.txt, sitemap.xml
+public/                     favicon package, images, robots.txt, sitemap.xml
 ```
 
 ## Testing rules

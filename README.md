@@ -71,7 +71,7 @@ src/
 ├─ data/                    bilingual content
 └─ styles/global.css        design tokens + base styles
 public/
-├─ favicon.svg
+├─ favicon/                 favicon.ico, PNG icons, apple-touch-icon, manifest
 ├─ images/                  project imagery
 ├─ robots.txt
 └─ sitemap.xml
