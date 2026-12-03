@@ -6,17 +6,17 @@
   --color-success: #2e6f40;
   --color-warning: #b56100;
 
-  /* Light scheme */
-  --color-light-primary: #2563eb;
-  --color-light-on-primary: #ffffff;
-  --color-light-primary-container: #eff6ff;
-  --color-light-on-primary-container: #1e3a8a;
+  /* Light scheme — aligned to logo: dark ink #171a16 + lime #aef825 */
+  --color-light-primary: #171a16;
+  --color-light-on-primary: #aef825;
+  --color-light-primary-container: #f3f9e8;
+  --color-light-on-primary-container: #171a16;
   --color-light-secondary: #466800;
   --color-light-on-secondary: #ffffff;
   --color-light-secondary-container: #aef825;
-  --color-light-on-secondary-container: #0f172a;
-  --color-light-tertiary: #3b82f6;
-  --color-light-on-tertiary: #1e1e1e;
+  --color-light-on-secondary-container: #171a16;
+  --color-light-tertiary: #2d332b;
+  --color-light-on-tertiary: #aef825;
   --color-light-tertiary-container: #dcfce7;
   --color-light-on-tertiary-container: #166534;
   --color-light-error: #ba1a1a;
@@ -24,7 +24,7 @@
   --color-light-error-container: #ffdad6;
   --color-light-on-error-container: #410002;
   --color-light-background: #ffffff;
-  --color-light-on-background: #0f172a;
+  --color-light-on-background: #171a16;
   --color-light-surface: #ffffff;
   --color-light-surface-dim: #e2e8f0;
   --color-light-surface-bright: #ffffff;
@@ -33,12 +33,12 @@
   --color-light-surface-container: #f1f5f9;
   --color-light-surface-container-high: #e2e8f0;
   --color-light-surface-container-highest: #cbd5e1;
-  --color-light-on-surface: #0f172a;
-  --color-light-surface-variant: #eff6ff;
+  --color-light-on-surface: #171a16;
+  --color-light-surface-variant: #f3f9e8;
   --color-light-on-surface-variant: #475569;
   --color-light-outline: #64748b;
   --color-light-outline-variant: #e2e8f0;
-  --color-light-inverse-surface: #0f172a;
+  --color-light-inverse-surface: #171a16;
   --color-light-inverse-on-surface: #f8fafc;
   --color-light-inverse-primary: #aef825;
 

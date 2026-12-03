@@ -28,12 +28,31 @@ const items = [
       class="flex items-center gap-gutter-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
       aria-label={`${brand[lang]} — ${lang === "ar" ? "الصفحة الرئيسية" : "Home"}`}
     >
-      <span
-        class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
-      >
-        <span class="material-symbols-outlined" aria-hidden="true">code_blocks</span>
+      <img
+        src="/favicon/android-chrome-192x192.png"
+        alt=""
+        aria-hidden="true"
+        width="36"
+        height="36"
+        class="w-9 h-9 rounded-[22%]"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="flex flex-col justify-center leading-none font-headline text-light-on-surface">
+        {
+          lang === "ar" ? (
+            <>
+              <span class="inline-block origin-right scale-x-[1.18] text-[24px] leading-[0.9]">سَنَد</span>
+              <span class="mt-0.5 text-[19.2px] leading-[0.9] text-light-on-surface-variant">للبرمجيات</span>
+            </>
+          ) : (
+            <>
+              <span class="text-[20px] leading-[0.95]">Sanad</span>
+              <span class="mt-0.5 text-[8.8px] leading-tight tracking-[0.08em] text-light-on-surface-variant">Software</span>
+            </>
+          )
+        }
       </span>
-      <span class="font-headline text-title-lg text-light-on-surface">{brand[lang]}</span>
     </a>
 
     <nav aria-label={lang === "ar" ? "التنقل الرئيسي" : "Primary navigation"} class="hidden lg:flex items-center gap-gutter-xl">
