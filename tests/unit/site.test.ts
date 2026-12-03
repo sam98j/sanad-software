@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   brand,
@@ -74,5 +74,50 @@ describe("Astro configuration", () => {
     expect(astroConfig).toMatch(/"\/":\s*"\/en\/"/);
     expect(astroConfig).toMatch(/locales:\s*\[[^\]]*"en"[^\]]*"ar"[^\]]*\]/);
     expect(astroConfig).toMatch(/prefixDefaultLocale:\s*true/);
+  });
+});
+
+describe("favicons", () => {
+  const baseLayout = readFileSync(
+    new URL("../../src/layouts/Base.astro", import.meta.url),
+    "utf8",
+  );
+  const hrefs = [
+    ...baseLayout.matchAll(
+      /<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*href="([^"]+)"/g,
+    ),
+  ].map((match) => match[1]);
+
+  it("links the generated favicon package instead of the old SVG", () => {
+    expect(hrefs).toEqual(
+      expect.arrayContaining([
+        "/favicon/favicon.ico",
+        "/favicon/favicon-32x32.png",
+        "/favicon/favicon-16x16.png",
+        "/favicon/apple-touch-icon.png",
+        "/favicon/site.webmanifest",
+      ]),
+    );
+    expect(hrefs).not.toContain("/favicon.svg");
+  });
+
+  it("every linked icon exists in public/", () => {
+    for (const href of hrefs) {
+      expect(existsSync(new URL(`../../public${href}`, import.meta.url)), href).toBe(true);
+    }
+  });
+
+  it("the web manifest is branded and its icons resolve", () => {
+    const manifest = JSON.parse(
+      readFileSync(new URL("../../public/favicon/site.webmanifest", import.meta.url), "utf8"),
+    ) as { name: string; short_name: string; icons: { src: string }[] };
+
+    expect(manifest.name).toBe(brand.en);
+    expect(manifest.short_name).toBe("Sanad");
+    for (const icon of manifest.icons) {
+      expect(existsSync(new URL(`../../public${icon.src}`, import.meta.url)), icon.src).toBe(
+        true,
+      );
+    }
   });
 });

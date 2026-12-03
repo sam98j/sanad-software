@@ -64,3 +64,26 @@ test("unknown routes serve the 404 page", async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
 });
+
+test("serves the favicon package and web manifest", async ({ page, request }) => {
+  await page.goto("/en/");
+
+  await expect(page.locator('link[rel="icon"]')).toHaveCount(3);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    "href",
+    "/favicon/apple-touch-icon.png",
+  );
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
+    "href",
+    "/favicon/site.webmanifest",
+  );
+
+  const urls = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+
+  for (const url of urls) {
+    const response = await request.get(url);
+    expect(response.status(), url).toBe(200);
+  }
+});
