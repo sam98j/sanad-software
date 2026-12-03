@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## Project
 
-ScriptCore is a **bilingual (English / Arabic) static marketing site** built with
+Sanad Software is a **bilingual (English / Arabic) static marketing site** built with
 Astro 5 and Tailwind CSS 4. It was generated from a Stitch design and is deployed
 as plain static files. There is no backend, database, or client framework.
 

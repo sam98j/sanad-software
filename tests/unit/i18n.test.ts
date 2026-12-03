@@ -3,7 +3,7 @@ import { home } from "../../src/data/home";
 import { pricing } from "../../src/data/pricing";
 import { projects } from "../../src/data/projects";
 import { services } from "../../src/data/services";
-import { footer, meta, nav } from "../../src/data/site";
+import { brand, footer, meta, nav } from "../../src/data/site";
 
 type Shape = "string" | "number" | "boolean" | "undefined" | Shape[] | { [key: string]: Shape };
 
@@ -34,6 +34,7 @@ function leafStrings(value: unknown, path = ""): [string, string][] {
 }
 
 const collections = {
+  brand,
   nav,
   footer,
   meta,

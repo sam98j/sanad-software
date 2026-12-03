@@ -1,4 +1,4 @@
-# ScriptCore — company website
+# Sanad Software — company website
 
 Bilingual (English / Arabic) marketing site for a software company, built from the
 Stitch project **“Software Company Responsive Website”**.
@@ -53,8 +53,8 @@ attributes in `src/pages/[lang]/pricing.astro`.
 
 ## Placeholders to replace
 
-- Company name `ScriptCore` and the domain `https://scriptcore.dev` — `src/data/site.ts`
-- Email `hello@scriptcore.dev` and phone `(800) 555-0194` — `src/data/site.ts`
+- Company name `Sanad Software` and the domain `https://sanadsoftware.com` — `src/data/site.ts`
+- Email `hello@sanadsoftware.com` and phone `(800) 555-0194` — `src/data/site.ts`
 - Project names, metrics and the client quote are sample content — `src/data/home.ts`, `src/data/projects.ts`
 - Project screenshots in `public/images/` — replace with real product shots
 - Pricing figures are illustrative — `src/data/pricing.ts`

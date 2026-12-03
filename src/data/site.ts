@@ -13,10 +13,16 @@ export const dir = (lang: Lang) => (lang === "ar" ? "rtl" : "ltr");
 export const path = (lang: Lang, page = "") =>
   `/${lang}/${page ? `${page}/` : ""}`;
 
+/** Localized brand name: short enough for the header, formal in Arabic copy. */
+export const brand: Record<Lang, string> = {
+  en: "Sanad Software",
+  ar: "سند للبرمجيات",
+};
+
 export const site = {
-  name: "ScriptCore",
-  url: "https://scriptcore.dev",
-  email: "hello@scriptcore.dev",
+  name: "Sanad Software",
+  url: "https://sanadsoftware.com",
+  email: "hello@sanadsoftware.com",
   phone: "(800) 555-0194",
   phoneHref: "tel:+18005550194",
 };
@@ -90,7 +96,7 @@ export const footer: Record<Lang, FooterCopy> = {
     ],
     contactTitle: "Get in Touch",
     contactCta: "Start a project",
-    copyright: "© 2026 ScriptCore Systems, Inc. All rights reserved.",
+    copyright: "© 2026 Sanad Software, Inc. All rights reserved.",
     tagline: "Custom Software & Cloud Engineering",
   },
   ar: {
@@ -111,7 +117,7 @@ export const footer: Record<Lang, FooterCopy> = {
     ],
     contactTitle: "تواصل معنا",
     contactCta: "ابدأ مشروعك",
-    copyright: "© 2026 ScriptCore Systems, Inc. جميع الحقوق محفوظة.",
+    copyright: "© 2026 سند للبرمجيات. جميع الحقوق محفوظة.",
     tagline: "برمجيات مخصّصة وهندسة سحابية",
   },
 };
@@ -122,44 +128,44 @@ export const meta: Record<
 > = {
   en: {
     home: {
-      title: "ScriptCore — Custom Software & Product Engineering",
+      title: "Sanad Software — Custom Software & Product Engineering",
       description:
-        "ScriptCore is a full-cycle software company building SaaS platforms, mobile apps, and operational systems for healthcare, fintech, and logistics teams.",
+        "Sanad Software is a full-cycle software company building SaaS platforms, mobile apps, and operational systems for healthcare, fintech, and logistics teams.",
     },
     services: {
-      title: "Services — ScriptCore",
+      title: "Services — Sanad Software",
       description:
         "End-to-end software design, engineering, and cloud operations: web & SaaS, mobile apps, cloud architecture, and compliance-ready integrations.",
     },
     pricing: {
-      title: "Pricing — ScriptCore",
+      title: "Pricing — Sanad Software",
       description:
         "Flexible engagement models for MVPs and scaling teams: fixed-scope MVP squads, dedicated product teams, and enterprise partnerships.",
     },
     projects: {
-      title: "Projects — ScriptCore",
+      title: "Projects — Sanad Software",
       description:
         "Software products we have designed, built, and scaled across healthcare, fintech, and mobile logistics.",
     },
   },
   ar: {
     home: {
-      title: "ScriptCore — برمجيات مخصّصة وهندسة منتجات",
+      title: "سند للبرمجيات — برمجيات مخصّصة وهندسة منتجات",
       description:
-        "ScriptCore شركة برمجيات متكاملة تبني منصات SaaS وتطبيقات جوال وأنظمة تشغيلية لفرق الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
+        "سند للبرمجيات شركة برمجيات متكاملة تبني منصات SaaS وتطبيقات جوال وأنظمة تشغيلية لفرق الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
     },
     services: {
-      title: "الخدمات — ScriptCore",
+      title: "الخدمات — سند للبرمجيات",
       description:
         "تصميم وهندسة وتشغيل سحابي متكامل للبرمجيات: الويب وSaaS، تطبيقات الجوال، البنية السحابية، والتكاملات الجاهزة للامتثال.",
     },
     pricing: {
-      title: "الأسعار — ScriptCore",
+      title: "الأسعار — سند للبرمجيات",
       description:
         "نماذج تعاقد مرنة للفرق الناشئة والنامية: فرق MVP بنطاق ثابت، فرق منتج مخصّصة، وشراكات مؤسسية.",
     },
     projects: {
-      title: "المشاريع — ScriptCore",
+      title: "المشاريع — سند للبرمجيات",
       description:
         "منتجات برمجية صمّمناها وبنيناها ووسّعناها في الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
     },

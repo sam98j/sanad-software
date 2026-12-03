@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  brand,
   dir,
   languages,
   meta,
@@ -38,6 +39,12 @@ describe("locale helpers", () => {
 });
 
 describe("site metadata", () => {
+  it("keeps the English brand aligned with the legal site name", () => {
+    expect(brand.en).toBe(site.name);
+    expect(brand.ar).toMatch(/[\u0600-\u06FF]/);
+    expect(site.email.endsWith(`@${new URL(site.url).hostname}`)).toBe(true);
+  });
+
   it("uses a clean https origin without a trailing slash", () => {
     expect(site.url).toMatch(/^https:\/\/[^/]+$/);
     expect(site.name).toBeTruthy();
@@ -50,7 +57,7 @@ describe("site metadata", () => {
     for (const lang of ["en", "ar"] as const) {
       for (const page of pages) {
         const entry = meta[lang][page];
-        expect(entry.title, `${lang}.${page}.title`).toContain(site.name);
+        expect(entry.title, `${lang}.${page}.title`).toContain(brand[lang]);
         expect(entry.description.length, `${lang}.${page}.description`).toBeGreaterThanOrEqual(60);
         expect(entry.description.length, `${lang}.${page}.description`).toBeLessThanOrEqual(200);
       }
