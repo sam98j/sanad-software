@@ -1,0 +1,88 @@
+import { expect, test } from "@playwright/test";
+
+// Keep most of the suite fast and deterministic: the Arabic font tests live in
+// fonts.spec.ts and are the only ones that load Google Fonts.
+test.beforeEach(async ({ page }) => {
+  await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
+});
+
+test.describe("mobile navigation", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("drawer opens and closes", async ({ page }) => {
+    await page.goto("/en/");
+    const toggle = page.locator("#mobile-menu-toggle");
+    const drawer = page.locator("#mobile-nav-drawer");
+
+    await expect(toggle).toBeVisible();
+    await expect(drawer).toBeHidden();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+    await toggle.click();
+    await expect(drawer).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(drawer.getByRole("link", { name: "Services" })).toBeVisible();
+
+    await toggle.click();
+    await expect(drawer).toBeHidden();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+test.describe("services tabs", () => {
+  test("switching tabs updates selection and visible panel", async ({ page }) => {
+    await page.goto("/en/services/");
+    const tabs = page.getByRole("tab");
+
+    await expect(tabs).toHaveCount(3);
+    await expect(page.locator("#svc-panel-0")).toBeVisible();
+
+    await tabs.nth(2).click();
+
+    await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "false");
+    await expect(page.locator("#svc-panel-2")).toBeVisible();
+    await expect(page.locator("#svc-panel-0")).toBeHidden();
+  });
+});
+
+test.describe("project filters", () => {
+  test("filters cards by category and restores all", async ({ page }) => {
+    await page.goto("/en/projects/");
+    const cards = page.locator("[data-category]");
+    const fintech = page.locator('[data-filter="fintech"]');
+
+    await expect(cards).toHaveCount(3);
+    await expect(page.locator("[data-category]:visible")).toHaveCount(3);
+
+    await fintech.click();
+    await expect(fintech).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('[data-category="fintech"]')).toBeVisible();
+    await expect(page.locator("[data-category]:visible")).toHaveCount(1);
+
+    await page.locator('[data-filter="all"]').click();
+    await expect(page.locator('[data-filter="all"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[data-category]:visible")).toHaveCount(3);
+  });
+});
+
+test.describe("pricing", () => {
+  test("billing toggle swaps quarterly and monthly prices", async ({ page }) => {
+    await page.goto("/en/pricing/");
+    const prices = page.locator("[data-price-monthly]");
+    const quarterlyButton = page.locator('[data-billing="quarterly"]');
+    const monthlyButton = page.locator('[data-billing="monthly"]');
+
+    await expect(prices).toHaveCount(3);
+    await expect(quarterlyButton).toHaveAttribute("aria-pressed", "true");
+    await expect(prices.nth(0)).toHaveText("$4,900");
+
+    await monthlyButton.click();
+
+    await expect(monthlyButton).toHaveAttribute("aria-pressed", "true");
+    await expect(quarterlyButton).toHaveAttribute("aria-pressed", "false");
+    await expect(prices.nth(0)).toHaveText("$5,800");
+    await expect(prices.nth(1)).toHaveText("$11,500");
+    await expect(prices.nth(2)).toHaveText("Custom");
+  });
+});
