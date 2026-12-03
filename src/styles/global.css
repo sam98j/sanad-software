@@ -84,7 +84,7 @@
   --font-title: "Instrument Sans", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
   --font-body: "Instrument Sans", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
   --font-label: "Instrument Sans", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
-  --font-mono: "Source Code Pro", ui-monospace, monospace;
+  --font-mono: "Source Code Pro", "IBM Plex Sans Arabic", ui-monospace, monospace;
 
   --text-display-lg: 52px;
   --text-display-lg--line-height: 58px;
