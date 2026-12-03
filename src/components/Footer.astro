@@ -1,5 +1,5 @@
 ---
-import { footer, path, site, type Lang } from "../data/site";
+import { brand, footer, path, site, type Lang } from "../data/site";
 
 interface Props {
   lang: Lang;
@@ -20,7 +20,7 @@ const t = footer[lang];
         >
           <span class="material-symbols-outlined" aria-hidden="true">code_blocks</span>
         </span>
-        <span class="font-headline text-title-lg text-light-on-surface">ScriptCore</span>
+        <span class="font-headline text-title-lg text-light-on-surface">{brand[lang]}</span>
       </a>
       <p class="font-body text-body-sm text-light-on-surface-variant max-w-xs">
         {t.blurb}

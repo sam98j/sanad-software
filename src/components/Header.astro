@@ -1,5 +1,5 @@
 ---
-import { nav, otherLang, path, type Lang } from "../data/site";
+import { brand, nav, otherLang, path, type Lang } from "../data/site";
 
 interface Props {
   lang: Lang;
@@ -26,14 +26,14 @@ const items = [
     <a
       href={path(lang)}
       class="flex items-center gap-gutter-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-      aria-label={lang === "ar" ? "ScriptCore — الصفحة الرئيسية" : "ScriptCore — Home"}
+      aria-label={`${brand[lang]} — ${lang === "ar" ? "الصفحة الرئيسية" : "Home"}`}
     >
       <span
         class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
       >
         <span class="material-symbols-outlined" aria-hidden="true">code_blocks</span>
       </span>
-      <span class="font-headline text-title-lg text-light-on-surface">ScriptCore</span>
+      <span class="font-headline text-title-lg text-light-on-surface">{brand[lang]}</span>
     </a>
 
     <nav aria-label={lang === "ar" ? "التنقل الرئيسي" : "Primary navigation"} class="hidden lg:flex items-center gap-gutter-xl">

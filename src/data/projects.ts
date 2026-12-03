@@ -82,7 +82,7 @@ export const projects: Record<Lang, Projects> = {
       },
     ],
     quote: {
-      text: "ScriptCore shipped our multi-location pharmacy platform in eight weeks and migrated six stores over a single weekend without a single dropped order.",
+      text: "Sanad Software shipped our multi-location pharmacy platform in eight weeks and migrated six stores over a single weekend without a single dropped order.",
       author: "Dr. Elena Vance, PharmD · Founder, Oakridge Apothecary Group",
     },
     cta: {
@@ -148,7 +148,7 @@ export const projects: Record<Lang, Projects> = {
       },
     ],
     quote: {
-      text: "أطلقت ScriptCore منصتنا للصيدليات متعددة الفروع في ثمانية أسابيع، ونقلت ستة فروع خلال عطلة واحدة دون فقدان أي طلب.",
+      text: "أطلقت سند للبرمجيات منصتنا للصيدليات متعددة الفروع في ثمانية أسابيع، ونقلت ستة فروع خلال عطلة واحدة دون فقدان أي طلب.",
       author: "د. إيلينا فانس · مؤسِّسة مجموعة أوكريدج للصيدلة",
     },
     cta: {

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for contributing to the ScriptCore website. Full context on the stack,
+Thanks for contributing to the Sanad Software website. Full context on the stack,
 content model and design language lives in [AGENTS.md](./AGENTS.md).
 
 ## Workflow

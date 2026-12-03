@@ -74,7 +74,7 @@ export const home: Record<Lang, Home> = {
       titleMid: "designed, engineered, and shipped",
       titleTail: "for scale.",
       description:
-        "ScriptCore is a full-cycle software company building SaaS platforms, mobile apps, and operational systems for healthcare, fintech, and logistics teams.",
+        "Sanad Software is a full-cycle software company building SaaS platforms, mobile apps, and operational systems for healthcare, fintech, and logistics teams.",
       primaryCta: "Explore company projects",
       secondaryCta: "View our services",
       trust: [
@@ -83,7 +83,7 @@ export const home: Record<Lang, Home> = {
         { icon: "groups", label: "Dedicated senior engineers" },
       ],
       showcase: {
-        title: "ScriptCore Engineering · Production Track Record",
+        title: "Sanad Software Engineering · Production Track Record",
         years: "2021–2026",
         sla: "99.98% SLA",
         statLabel: "Products Shipped",
@@ -225,7 +225,7 @@ export const home: Record<Lang, Home> = {
       titleMid: "نصمّمها ونبنيها ونطلقها",
       titleTail: "لتكبر معك.",
       description:
-        "ScriptCore شركة برمجيات متكاملة تبني منصات SaaS وتطبيقات جوال وأنظمة تشغيلية لفرق الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
+        "سند للبرمجيات شركة برمجيات متكاملة تبني منصات SaaS وتطبيقات جوال وأنظمة تشغيلية لفرق الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
       primaryCta: "استكشف مشاريع الشركة",
       secondaryCta: "تعرّف على خدماتنا",
       trust: [
@@ -234,7 +234,7 @@ export const home: Record<Lang, Home> = {
         { icon: "groups", label: "مهندسون كبار مخصّصون" },
       ],
       showcase: {
-        title: "هندسة ScriptCore · سجل إنتاج موثّق",
+        title: "هندسة سند للبرمجيات · سجل إنتاج موثّق",
         years: "2021–2026",
         sla: "اتفاقية خدمة 99.98%",
         statLabel: "المنتجات المُسلّمة",
