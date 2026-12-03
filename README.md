@@ -15,7 +15,13 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # static output in dist/
 npm run preview  # preview the production build
+npm run check    # astro check: type + template diagnostics
+npm test         # Vitest: i18n parity, pricing data, helpers, font stacks
+npm run test:e2e # Playwright: pages, SEO, RTL, menu/tabs/filters/billing
 ```
+
+Run `npx playwright install chromium` once before the E2E suite. Playwright builds
+the site and serves it on port 4322, so it can run next to a dev server.
 
 ## Pages
 
@@ -76,3 +82,9 @@ public/
 The build is fully static. Deploy `dist/` to Netlify, Vercel, Cloudflare Pages or
 any static host. Set the build command to `npm run build` and the output
 directory to `dist`.
+
+## Contributing
+
+Branch, commit and PR conventions are in [CONTRIBUTING.md](./CONTRIBUTING.md).
+CI (`check`, `e2e`, `build`) must pass before a PR can be squash-merged into
+`master`.
