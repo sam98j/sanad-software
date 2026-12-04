@@ -255,7 +255,7 @@ export function getStaticPaths() {
                   </p>
                 </div>
                 <a
-                  href={path(lang, "projects")}
+                  href={path(lang, card.href)}
                   class="inline-flex w-fit items-center justify-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-[120ms] hover:bg-light-tertiary"
                 >
                   <span>{lang === "ar" ? "تفاصيل المشروع" : "Inspect project"}</span>
@@ -289,7 +289,7 @@ export function getStaticPaths() {
                   {spot.description}
                 </p>
                 <a
-                  href={path(lang, "projects")}
+                  href={path(lang, spot.href)}
                   class="font-label text-label-lg text-light-primary inline-flex items-center gap-1 hover:underline w-fit"
                 >
                   <span>{spot.link}</span>

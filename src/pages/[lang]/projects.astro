@@ -84,7 +84,9 @@ export function getStaticPaths() {
                     {card.metric}
                   </span>
                 </div>
-                <h2 class="font-headline text-title-lg text-light-on-surface">{card.name}</h2>
+                <h2 class="font-headline text-title-lg text-light-on-surface">
+                  {card.href ? <a href={path(lang, `projects/${card.href}`)} class="hover:text-light-primary">{card.name}</a> : card.name}
+                </h2>
                 <p class="font-body text-body-md text-light-on-surface-variant">
                   {card.description}
                 </p>
@@ -104,6 +106,10 @@ export function getStaticPaths() {
                   </div>
                 ))}
               </div>
+              {card.href && <a href={path(lang, `projects/${card.href}`)} class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary" aria-label={`${lang === "ar" ? "استكشف" : "Explore"} ${card.name}`}>
+                {lang === "ar" ? "استكشف المشروع" : "Explore the project"}
+                <span class="material-symbols-outlined rtl-flip" aria-hidden="true">arrow_forward</span>
+              </a>}
             </article>
           ))
         }

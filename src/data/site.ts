@@ -124,7 +124,7 @@ export const footer: Record<Lang, FooterCopy> = {
 
 export const meta: Record<
   Lang,
-  { home: { title: string; description: string }; services: { title: string; description: string }; pricing: { title: string; description: string }; projects: { title: string; description: string } }
+  { home: { title: string; description: string }; services: { title: string; description: string }; pricing: { title: string; description: string }; projects: { title: string; description: string }; pharmatech: { title: string; description: string } }
 > = {
   en: {
     home: {
@@ -147,6 +147,10 @@ export const meta: Record<
       description:
         "Software products we have designed, built, and scaled across healthcare, fintech, and mobile logistics.",
     },
+    pharmatech: {
+      title: "Pharmatech — Pharmacy Operations, In One Clear View",
+      description: "A pharmacy management platform concept for prescription workflow, inventory, and multi-location operations.",
+    },
   },
   ar: {
     home: {
@@ -168,6 +172,10 @@ export const meta: Record<
       title: "المشاريع — سَنَد للبرمجيات",
       description:
         "منتجات برمجية صمّمناها وبنيناها ووسّعناها في الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
+    },
+    pharmatech: {
+      title: "Pharmatech — إدارة الصيدلية برؤية واضحة",
+      description: "تصوّر لمنصة إدارة صيدليات تربط سير الوصفات والمخزون والعمليات متعددة الفروع.",
     },
   },
 };
