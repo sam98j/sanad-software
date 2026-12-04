@@ -257,6 +257,9 @@ and state. Respect `prefers-reduced-motion` (already handled globally).
 
 - The default branch is **`master`**. It must always be green: `npm run test:all`
   passes on every commit that lands there.
+- Never make changes directly on `master`. Before starting each change, update
+  from `origin/master` and create a fresh short-lived branch for that change.
+  Use the naming prefixes below and do not reuse a branch from a previous task.
 - Work on short-lived branches from `master`:
   `feat/…`, `fix/…`, `test/…`, `docs/…`, `chore/…`, `style/…`.
 - Rebase your branch on `master` before opening/updating a PR. Rebase keeps
@@ -278,6 +281,12 @@ and state. Respect `prefers-reduced-motion` (already handled globally).
 
 - All changes go through a PR against `master`, even for solo work. This is the CI
   gate and the reviewable record of the change.
+- After pushing a new branch, create its PR immediately with GitHub CLI or the
+  GitHub web interface. Enable automatic squash-merge after required checks pass:
+  `gh pr merge <number> --auto --squash --delete-branch`.
+- Do not merge directly to `master`, and do not use administrator bypasses or
+  disable required checks to force a merge. If auto-merge cannot be enabled,
+  report the blocking rule and wait for direction.
 - Keep PRs small and single-purpose. Fill in
   `.github/pull_request_template.md`: what/why, type, test plan, screenshots for
   UI changes, linked issue.
