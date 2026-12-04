@@ -1,0 +1,97 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { pharmatech } from "../../../data/pharmatech";
+import { path, type Lang } from "../../../data/site";
+
+const { lang } = Astro.params as { lang: Lang };
+const c = pharmatech[lang];
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "ar" } }];
+}
+---
+
+<Base lang={lang} page="pharmatech">
+  <section class="relative overflow-hidden border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section md:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md text-start">
+        <a href={path(lang, "projects")} class="inline-flex items-center gap-2 font-label text-label-sm text-light-primary"><span class="material-symbols-outlined rtl-flip" aria-hidden="true">arrow_back</span>{c.ui.allProjects}</a>
+        <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">{c.hero.eyebrow}</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">{c.hero.title}</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl">{c.hero.description}</p>
+        <p class="font-label text-label-sm text-light-primary">{c.hero.tag}</p>
+        <div class="flex items-center gap-gutter-sm pt-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container grid place-items-center material-symbols-outlined" aria-hidden="true">medication</span>
+          <div><p class="font-headline text-title-md text-light-on-surface">{c.hero.stat}</p><p class="font-body text-body-sm text-light-on-surface-variant">{c.hero.statLabel}</p></div>
+        </div>
+      </div>
+
+      <!-- Product interface mockup -->
+      <div class="lg:col-span-7 min-w-0">
+        <div class="pharma-window rounded-xl border border-light-outline-variant bg-light-surface-container-lowest shadow-sm overflow-hidden" aria-label={c.ui.mockupAlt}>
+          <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-light-outline-variant bg-light-surface-container-low">
+            <div class="flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary grid place-items-center material-symbols-outlined text-[18px]" aria-hidden="true">medication</span><span class="font-headline text-title-md text-light-on-surface">Pharmatech</span></div>
+            <div class="hidden sm:block flex-1 max-w-xs mx-4 rounded-full border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface-variant">{c.ui.search}</div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-success"></span><span class="hidden sm:inline font-label text-label-sm text-light-on-surface-variant">{c.ui.locations}</span><span class="w-8 h-8 rounded-full bg-light-primary-container text-light-primary grid place-items-center font-label text-label-sm">AM</span></div>
+          </div>
+          <div class="grid grid-cols-[52px_1fr] sm:grid-cols-[168px_1fr] min-h-[360px]">
+            <aside class="p-2 sm:p-3 bg-light-surface-container-low border-e border-light-outline-variant flex flex-col gap-2">
+              <div class="rounded-lg bg-light-primary-container text-light-primary p-2 sm:px-3 sm:py-2 flex items-center justify-center sm:justify-start gap-2"><span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span><span class="hidden sm:inline font-label text-label-sm">{c.ui.dashboard}</span></div>
+              <div class="p-2 sm:px-3 sm:py-2 flex items-center justify-center sm:justify-start gap-2 text-light-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">prescriptions</span><span class="hidden sm:inline font-body text-body-sm">{c.ui.queue}</span></div>
+              <div class="p-2 sm:px-3 sm:py-2 flex items-center justify-center sm:justify-start gap-2 text-light-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span><span class="hidden sm:inline font-body text-body-sm">{c.ui.inventory}</span></div>
+              <div class="p-2 sm:px-3 sm:py-2 flex items-center justify-center sm:justify-start gap-2 text-light-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">store</span><span class="hidden sm:inline font-body text-body-sm">{c.ui.locationsNav}</span></div>
+            </aside>
+            <div class="min-w-0 p-3 sm:p-5 flex flex-col gap-4">
+              <div class="flex items-end justify-between gap-2"><div><p class="font-body text-body-sm text-light-on-surface-variant">{c.ui.today}</p><h2 class="font-headline text-title-lg text-light-on-surface">{c.ui.dashboard}</h2></div><span class="hidden sm:inline-flex items-center gap-1 rounded-full bg-light-tertiary-container px-3 py-1 text-light-on-surface font-label text-label-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span> {c.ui.systemsOk}</span></div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+                <div class="rounded-lg border border-light-outline-variant p-3"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">prescriptions</span><p class="font-mono text-title-lg text-light-on-surface tabular-nums">128</p><p class="font-body text-body-sm text-light-on-surface-variant">{c.ui.prescriptions}</p></div>
+                <div class="rounded-lg border border-light-outline-variant p-3"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">pending_actions</span><p class="font-mono text-title-lg text-light-on-surface tabular-nums">12</p><p class="font-body text-body-sm text-light-on-surface-variant">{c.ui.pending}</p></div>
+                <div class="hidden sm:block rounded-lg border border-light-outline-variant p-3"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">inventory_2</span><p class="font-mono text-title-lg text-light-on-surface tabular-nums">06</p><p class="font-body text-body-sm text-light-on-surface-variant">{c.ui.lowStock}</p></div>
+              </div>
+              <div class="rounded-lg border border-light-outline-variant overflow-hidden">
+                <div class="flex items-center justify-between gap-2 px-3 py-2 bg-light-surface-container-low"><span class="font-label text-label-sm text-light-on-surface">{c.ui.queue}</span><span class="font-label text-label-sm text-light-primary">{c.ui.view} →</span></div>
+                <div class="grid grid-cols-[1fr_1fr_auto] gap-2 px-3 py-2 font-label text-label-sm text-light-on-surface-variant"><span>{c.ui.patient}</span><span>{c.ui.medication}</span><span>{c.ui.status}</span></div>
+                <div class="grid grid-cols-[1fr_1fr_auto] gap-2 items-center px-3 py-3 border-t border-light-outline-variant font-body text-body-sm"><span class="text-light-on-surface">Maya R.</span><span class="text-light-on-surface-variant">Amoxicillin</span><span class="rounded-full bg-light-tertiary-container px-2 py-1 text-[11px] text-light-on-surface">{c.ui.ready}</span></div>
+                <div class="grid grid-cols-[1fr_1fr_auto] gap-2 items-center px-3 py-3 border-t border-light-outline-variant font-body text-body-sm"><span class="text-light-on-surface">Omar K.</span><span class="text-light-on-surface-variant">Metformin</span><span class="rounded-full bg-light-primary-container px-2 py-1 text-[11px] text-light-primary">{c.ui.review}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-section md:py-section-lg bg-light-surface-container-low border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+      {c.metrics.map((metric) => <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant"><p class="font-display text-headline-md text-light-primary">{metric.value}</p><p class="font-body text-body-md text-light-on-surface-variant">{metric.label}</p></div>)}
+    </div>
+  </section>
+
+  <section class="py-section md:py-section-lg bg-light-surface">
+    <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+      <span class="font-label text-label-sm text-light-primary">{c.overview.eyebrow}</span>
+      <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">{c.overview.title}</h2>
+      <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">{c.overview.body}</p>
+    </div>
+    <div class="max-w-7xl mx-auto mt-section px-gutter-md md:px-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      {c.modules.map((module) => <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm"><span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container grid place-items-center material-symbols-outlined" aria-hidden="true">{module.icon}</span><h3 class="mt-gutter-md font-headline text-title-lg text-light-on-surface">{module.title}</h3><p class="mt-2 font-body text-body-md text-light-on-surface-variant">{module.body}</p></article>)}
+    </div>
+  </section>
+
+  <section class="py-section md:py-section-lg bg-light-surface-container-low border-y border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <div class="lg:col-span-4"><span class="font-label text-label-sm text-light-primary">{c.ui.workflowEyebrow}</span><h2 class="mt-gutter-sm font-display text-headline-md text-light-on-surface">{c.ui.workflowTitle}</h2></div>
+      <div class="lg:col-span-8 divide-y divide-light-outline-variant">
+        {c.workflow.map((step) => <article class="py-gutter-lg grid grid-cols-[48px_1fr] gap-gutter-md"><span class="font-mono text-title-lg text-light-primary tabular-nums">{step.step}</span><div><h3 class="font-headline text-title-lg text-light-on-surface">{step.title}</h3><p class="mt-2 font-body text-body-md text-light-on-surface-variant">{step.body}</p></div></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-section md:py-section-lg bg-light-primary-container">
+    <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="mt-gutter-sm font-headline text-headline-md text-light-on-surface text-balance">“{c.quote.text}”</blockquote><p class="mt-gutter-md font-body text-body-md text-light-on-surface-variant">{c.quote.attribution}</p></div>
+  </section>
+
+  <section class="py-section md:py-section-lg bg-light-secondary-container text-light-on-secondary-container">
+    <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-md"><h2 class="font-display text-display-md-mobile md:text-display-md text-balance">{c.cta.title}</h2><p class="font-body text-body-lg max-w-2xl">{c.cta.body}</p><a href={path(lang, "services")} class="inline-flex items-center gap-2 rounded-full bg-light-primary px-gutter-xl py-3.5 font-label text-label-lg text-light-on-primary hover:bg-light-tertiary transition-colors duration-[120ms]">{c.cta.button}<span class="material-symbols-outlined rtl-flip" aria-hidden="true">arrow_forward</span></a></div>
+  </section>
+</Base>

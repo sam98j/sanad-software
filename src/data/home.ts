@@ -13,6 +13,7 @@ type ProjectCard = {
   description: string;
   image: string;
   alt: string;
+  href: string;
 };
 
 type Home = {
@@ -46,6 +47,7 @@ type Home = {
       title: string;
       description: string;
       link: string;
+      href: string;
       image: string;
       alt: string;
     }[];
@@ -62,7 +64,7 @@ type Home = {
 };
 
 const images = {
-  rxflow: "/images/rxflow.jpg",
+  pharmatech: "/images/pharmatech.jpg",
   vaultpay: "/images/vaultpay.jpg",
   fleetpulse: "/images/fleetpulse.jpg",
 };
@@ -94,8 +96,8 @@ export const home: Record<Lang, Home> = {
         ],
         projects: [
           {
-            name: "RxFlow Pharmacy Management",
-            meta: "Healthcare SaaS · 420+ pharmacies",
+            name: "Pharmatech Pharmacy Management",
+            meta: "Healthcare SaaS · pharmacy operations",
             badge: "Live",
             tone: "green",
           },
@@ -139,11 +141,12 @@ export const home: Record<Lang, Home> = {
         {
           category: "Healthcare SaaS",
           metric: "420+ stores",
-          name: "RxFlow Pharmacy Management",
+          name: "Pharmatech Pharmacy Management",
           description:
-            "Cloud e-prescribing, NDC inventory, and PBM margin auditing built for independent and multi-location pharmacies.",
-          image: images.rxflow,
-          alt: "RxFlow Pharmacy Management System",
+            "A connected pharmacy operations platform for prescriptions, inventory, teams, and performance across every location.",
+          image: images.pharmatech,
+          alt: "Pharmatech Pharmacy Management System",
+          href: "projects/pharmatech",
         },
         {
           category: "FinTech",
@@ -153,6 +156,7 @@ export const home: Record<Lang, Home> = {
             "Automated bank statement reconciliation, multi-branch payout tracking, and one-click Excel accounting exports.",
           image: images.vaultpay,
           alt: "VaultPay Merchant Ledger dashboard",
+          href: "projects",
         },
         {
           category: "Mobile & Web",
@@ -162,17 +166,19 @@ export const home: Record<Lang, Home> = {
             "Cross-platform courier routing, offline proof-of-delivery capture, and live depot telemetry.",
           image: images.fleetpulse,
           alt: "FleetPulse Dispatch mobile and web app",
+          href: "projects",
         },
       ],
       spotlights: [
         {
           eyebrow: "Flagship Healthcare Project",
-          title: "RxFlow Pharmacy Management System",
+          title: "Pharmatech Pharmacy Management System",
           description:
-            "Engineered from the ground up for independent and multi-location pharmacy owners—cutting prescription verification to 14.2 seconds with built-in DIR fee protection.",
+            "A single workspace for prescription flow, stock health, and store performance, designed to give pharmacy teams a clearer view of every shift.",
           link: "Read full project breakdown",
-          image: images.rxflow,
-          alt: "RxFlow Pharmacy Management System in production",
+          href: "projects/pharmatech",
+          image: images.pharmatech,
+          alt: "Pharmatech Pharmacy Management System in production",
         },
         {
           eyebrow: "Flagship FinTech Project",
@@ -180,6 +186,7 @@ export const home: Record<Lang, Home> = {
           description:
             "Processes $1.4B in annual merchant volume, matching branch POS receipts to bank statements in seconds and flagging duplicate transfers automatically.",
           link: "Read full project breakdown",
+          href: "projects",
           image: images.vaultpay,
           alt: "VaultPay Merchant Ledger",
         },
@@ -245,8 +252,8 @@ export const home: Record<Lang, Home> = {
         ],
         projects: [
           {
-            name: "RxFlow لإدارة الصيدليات",
-            meta: "SaaS للرعاية الصحية · أكثر من 420 صيدلية",
+            name: "Pharmatech لإدارة الصيدليات",
+            meta: "SaaS للرعاية الصحية · تشغيل الصيدليات",
             badge: "مباشر",
             tone: "green",
           },
@@ -289,11 +296,12 @@ export const home: Record<Lang, Home> = {
         {
           category: "SaaS للرعاية الصحية",
           metric: "أكثر من 420 متجرًا",
-          name: "RxFlow لإدارة الصيدليات",
+          name: "Pharmatech لإدارة الصيدليات",
           description:
-            "وصفات إلكترونية سحابية، ومخزون NDC، وتدقيق هوامش PBM مصمّم للصيدليات المستقلة ومتعددة الفروع.",
-          image: images.rxflow,
-          alt: "نظام RxFlow لإدارة الصيدليات",
+            "منصة مترابطة لإدارة الوصفات والمخزون والفرق والأداء عبر جميع الفروع.",
+          image: images.pharmatech,
+          alt: "نظام Pharmatech لإدارة الصيدليات",
+          href: "projects/pharmatech",
         },
         {
           category: "تقنية مالية",
@@ -303,6 +311,7 @@ export const home: Record<Lang, Home> = {
             "مطابقة آلية لكشوف البنوك، وتتبّع مدفوعات الفروع، وتصدير محاسبي إلى Excel بنقرة واحدة.",
           image: images.vaultpay,
           alt: "لوحة تحكم VaultPay لدفاتر التجار",
+          href: "projects",
         },
         {
           category: "جوال وويب",
@@ -312,17 +321,19 @@ export const home: Record<Lang, Home> = {
             "توجيه مندوبين عبر المنصات، وإثبات تسليم دون اتصال، وبيانات أسطول حيّة.",
           image: images.fleetpulse,
           alt: "تطبيق FleetPulse للتوزيع على الجوال والويب",
+          href: "projects",
         },
       ],
       spotlights: [
         {
           eyebrow: "مشروع الرعاية الصحية الرائد",
-          title: "نظام RxFlow لإدارة الصيدليات",
+          title: "نظام Pharmatech لإدارة الصيدليات",
           description:
-            "بُني من الصفر لأصحاب الصيدليات المستقلة ومتعددة الفروع — يقلّص وقت التحقق من الوصفة إلى 14.2 ثانية مع حماية مدمجة من رسوم DIR.",
+            "مساحة عمل موحّدة لتدفق الوصفات ومتابعة المخزون وأداء الفروع، تمنح فرق الصيدليات رؤية أوضح لكل وردية.",
           link: "اقرأ تفاصيل المشروع كاملة",
-          image: images.rxflow,
-          alt: "نظام RxFlow في بيئة الإنتاج",
+          href: "projects/pharmatech",
+          image: images.pharmatech,
+          alt: "نظام Pharmatech في بيئة الإنتاج",
         },
         {
           eyebrow: "مشروع التقنية المالية الرائد",
@@ -330,6 +341,7 @@ export const home: Record<Lang, Home> = {
           description:
             "يعالج 1.4 مليار دولار من حجم التجار سنويًا، ويطابق إيصالات نقاط البيع مع كشوف البنوك في ثوانٍ ويكشف التحويلات المكرّرة تلقائيًا.",
           link: "اقرأ تفاصيل المشروع كاملة",
+          href: "projects",
           image: images.vaultpay,
           alt: "VaultPay لدفاتر التجار",
         },

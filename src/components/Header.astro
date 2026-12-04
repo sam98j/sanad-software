@@ -3,13 +3,14 @@ import { brand, nav, otherLang, path, type Lang } from "../data/site";
 
 interface Props {
   lang: Lang;
-  page: "" | "services" | "pricing" | "projects";
+  page: "" | "services" | "pricing" | "projects" | "pharmatech";
 }
 
 const { lang, page } = Astro.props;
 const t = nav[lang];
 const swap = otherLang(lang);
-const swapHref = path(swap, page);
+const swapHref = path(swap, page === "pharmatech" ? "projects/pharmatech" : page);
+const activePage = page === "pharmatech" ? "projects" : page;
 
 const items = [
   { key: "", label: t.home },
@@ -60,10 +61,10 @@ const items = [
         items.map((item) => (
           <a
             href={path(lang, item.key)}
-            aria-current={page === item.key ? "page" : undefined}
+            aria-current={activePage === item.key ? "page" : undefined}
             class:list={[
               "font-label text-label-lg py-1 border-b-2 transition-colors duration-[120ms]",
-              page === item.key
+              activePage === item.key
                 ? "text-light-primary border-light-primary"
                 : "text-light-on-surface-variant border-transparent hover:text-light-primary",
             ]}
@@ -122,10 +123,10 @@ const items = [
         items.map((item) => (
           <a
             href={path(lang, item.key)}
-            aria-current={page === item.key ? "page" : undefined}
+            aria-current={activePage === item.key ? "page" : undefined}
             class:list={[
               "font-label text-label-lg py-1",
-              page === item.key ? "text-light-primary" : "text-light-on-surface-variant",
+              activePage === item.key ? "text-light-primary" : "text-light-on-surface-variant",
             ]}
           >
             {item.label}

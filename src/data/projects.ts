@@ -8,6 +8,7 @@ type CaseCard = {
   description: string;
   image: string;
   alt: string;
+  href?: string;
   stats: { value: string; label: string; tone: "blue" | "green" }[];
 };
 
@@ -42,11 +43,12 @@ export const projects: Record<Lang, Projects> = {
         filter: "healthcare",
         category: "Healthcare SaaS",
         metric: "420+ stores",
-        name: "RxFlow Pharmacy Management",
+        name: "Pharmatech Pharmacy Management",
         description:
           "Cloud e-prescribing, NDC lot inventory, and PBM margin auditing built for multi-location pharmacy owners.",
-        image: "/images/rxflow.jpg",
-        alt: "RxFlow Pharmacy Management System",
+        image: "/images/pharmatech.jpg",
+        alt: "Pharmatech Pharmacy Management System",
+        href: "pharmatech",
         stats: [
           { value: "14.2s", label: "Avg verify time", tone: "blue" },
           { value: "99.4%", label: "Clean claims", tone: "green" },
@@ -108,11 +110,12 @@ export const projects: Record<Lang, Projects> = {
         filter: "healthcare",
         category: "SaaS للرعاية الصحية",
         metric: "أكثر من 420 متجرًا",
-        name: "RxFlow لإدارة الصيدليات",
+        name: "Pharmatech لإدارة الصيدليات",
         description:
           "وصفات إلكترونية سحابية، ومخزون دفعات NDC، وتدقيق هوامش PBM مصمّم لأصحاب الصيدليات متعددة الفروع.",
-        image: "/images/rxflow.jpg",
-        alt: "نظام RxFlow لإدارة الصيدليات",
+        image: "/images/pharmatech.jpg",
+        alt: "نظام Pharmatech لإدارة الصيدليات",
+        href: "pharmatech",
         stats: [
           { value: "14.2 ثانية", label: "متوسط وقت التحقق", tone: "blue" },
           { value: "99.4%", label: "مطالبات سليمة", tone: "green" },

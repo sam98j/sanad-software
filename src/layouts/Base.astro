@@ -6,7 +6,7 @@ import { dir, meta, otherLang, path, site, type Lang } from "../data/site";
 
 interface Props {
   lang: Lang;
-  page?: "" | "services" | "pricing" | "projects";
+  page?: "" | "services" | "pricing" | "projects" | "pharmatech";
   title?: string;
   description?: string;
 }
@@ -16,8 +16,9 @@ const pageMeta = meta[lang][page === "" ? "home" : page];
 const pageTitle = title ?? pageMeta.title;
 const pageDescription = description ?? pageMeta.description;
 
-const canonical = `${site.url}${path(lang, page)}`;
-const alternate = (l: Lang) => `${site.url}${path(l, page)}`;
+const route = page === "pharmatech" ? "projects/pharmatech" : page;
+const canonical = `${site.url}${path(lang, route)}`;
+const alternate = (l: Lang) => `${site.url}${path(l, route)}`;
 const fontStack =
   "family=Outfit:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap";
 ---

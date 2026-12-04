@@ -9,7 +9,7 @@ const locales = [
   { lang: "ar", dir: "rtl", prefix: "/ar" },
 ] as const;
 
-const pages = ["", "services", "pricing", "projects"] as const;
+const pages = ["", "services", "pricing", "projects", "projects/pharmatech"] as const;
 
 test("root redirects to the English home page", async ({ page }) => {
   await page.goto("/");
@@ -57,6 +57,16 @@ test("language switcher works in the other direction", async ({ page }) => {
   await page.getByRole("link", { name: "اللغة: English" }).click();
   await page.waitForURL("**/en/pricing/");
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
+test("Pharmatech showcase keeps the localized route and renders the product mockup", async ({ page }) => {
+  await page.goto("/en/projects/pharmatech/");
+  await expect(page.getByRole("heading", { name: "A clearer way to run every pharmacy day." })).toBeVisible();
+  await expect(page.getByLabel("Pharmatech dashboard product mockup")).toBeVisible();
+  await page.getByRole("link", { name: "Language: العربية" }).click();
+  await page.waitForURL("**/ar/projects/pharmatech/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("h1")).toHaveText("إدارة يوم الصيدلية برؤية أوضح.");
 });
 
 test("unknown routes serve the 404 page", async ({ page }) => {
