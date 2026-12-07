@@ -86,5 +86,5 @@ directory to `dist`.
 ## Contributing
 
 Branch, commit and PR conventions are in [CONTRIBUTING.md](./CONTRIBUTING.md).
-CI (`check`, `e2e`, `build`) must pass before a PR can be squash-merged into
-`master`.
+Run `npm run test:all` locally before opening a PR; it must pass before a PR can
+be squash-merged into `master`.
