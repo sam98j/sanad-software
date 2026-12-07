@@ -1,5 +1,54 @@
 @import "tailwindcss";
 
+/* Thmanyah Sans — self-hosted Arabic family, loaded from public/fonts */
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyahsans/woff2/thmanyahsans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyahsans/woff2/thmanyahsans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyahsans/woff2/thmanyahsans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyahsans/woff2/thmanyahsans-Bold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyahsans/woff2/thmanyahsans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyahsans/woff2/thmanyahsans-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   /* Brand */
   --color-accent: #9ee600;
@@ -79,12 +128,12 @@
   --color-dark-inverse-primary: #141518;
 
   /* Typography */
-  --font-display: "Outfit", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
-  --font-headline: "Outfit", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
-  --font-title: "Instrument Sans", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
-  --font-body: "Instrument Sans", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
-  --font-label: "Instrument Sans", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
-  --font-mono: "Source Code Pro", "IBM Plex Sans Arabic", ui-monospace, monospace;
+  --font-display: "Thmanyah Sans", "Outfit", ui-sans-serif, sans-serif;
+  --font-headline: "Thmanyah Sans", "Outfit", ui-sans-serif, sans-serif;
+  --font-title: "Thmanyah Sans", "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-body: "Thmanyah Sans", "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-label: "Thmanyah Sans", "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-mono: "Thmanyah Sans", "Source Code Pro", ui-monospace, monospace;
 
   --text-display-lg: 52px;
   --text-display-lg--line-height: 58px;

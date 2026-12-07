@@ -142,18 +142,19 @@ Usage rules:
 
 ### Typography
 
-- **Outfit** for display and headlines — geometric, high-contrast, weight 600–700,
-  tight negative tracking on large sizes.
-- **Instrument Sans** for titles, body, and labels — 400 for prose, 600 for labels
-  and titles.
-- **Source Code Pro** for mono details: metrics, identifiers, dates, phone numbers.
+- **Thmanyah Sans** is the brand font for all text, Latin and Arabic. It is
+  self-hosted (`public/fonts/thmanyahsans/woff2/`) and leads every `--font-*` stack.
+- **Outfit** (display/headline), **Instrument Sans** (title/body/label) and
+  **Source Code Pro** (mono) remain as fallbacks and load from Google Fonts.
+- Mono details still use `font-mono` with `tabular-nums`: metrics, identifiers,
+  dates, phone numbers.
 - Scale (desktop / mobile): display-lg 52/32, display-md 40/28, headline-lg 34/24,
   headline-md 24, title-lg 20, title-md 16, body-lg 18, body-md 16, body-sm 14,
   label-lg 14, label-sm 12, mono-md 14.
 - Labels and eyebrow badges are small (12–14px), semibold, slightly tracked; body copy
   is 14–18px with 1.4–1.6 line height.
-- Arabic runs 1.75 line height (`html[dir="rtl"] body`) and must use IBM Plex Sans
-  Arabic in every stack, including `font-mono`.
+- Arabic runs 1.75 line height (`html[dir="rtl"] body`) and must use Thmanyah
+  Sans in every stack, including `font-mono`.
 
 ### Shape and elevation
 
@@ -215,10 +216,13 @@ Usage rules:
 - The dark color tokens exist but are **not wired to any theme switch**. The site
   renders in the light scheme only; adding dark mode means implementing the
   switching mechanism, not just using `dark-*` classes.
-- Fonts load from Google Fonts in `Base.astro`. Each `--font-*` stack must keep
-  `"IBM Plex Sans Arabic"` as the Arabic fallback — including `--font-mono`,
-  otherwise Arabic text falls back to a system font. Latin-only stacks:
-  Outfit (display/headline), Instrument Sans (title/body/label), Source Code Pro (mono).
+- Thmanyah Sans is the brand font and is self-hosted: `@font-face` rules in
+  `src/styles/global.css` point at `public/fonts/thmanyahsans/woff2/*.woff2`.
+  Every `--font-*` stack starts with `"Thmanyah Sans"` so Latin and Arabic both
+  render in it — including `--font-mono`, otherwise Arabic text falls back to a
+  system font. Outfit (display/headline), Instrument Sans (title/body/label) and
+  Source Code Pro (mono) are Latin fallbacks loaded from Google Fonts in
+  `Base.astro`.
 - Prefer `font-body` for prose; brand headings use `font-headline`; identifiers,
   metrics, and table dates use `font-mono` with `tabular-nums`.
 - Material Symbols ligatures are used for icons: `<span class="material-symbols-outlined">name</span>`.
