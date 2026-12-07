@@ -1,30 +1,29 @@
-export type Lang = "en" | "ar";
+export type Lang = 'en' | 'ar';
 
 export const languages: Record<Lang, string> = {
-  en: "English",
-  ar: "العربية",
+  en: 'English',
+  ar: 'العربية',
 };
 
-export const otherLang = (lang: Lang): Lang => (lang === "en" ? "ar" : "en");
+export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'ar' : 'en');
 
-export const dir = (lang: Lang) => (lang === "ar" ? "rtl" : "ltr");
+export const dir = (lang: Lang) => (lang === 'ar' ? 'rtl' : 'ltr');
 
 /** Locale-aware path helper: path("ar", "services") -> "/ar/services/" */
-export const path = (lang: Lang, page = "") =>
-  `/${lang}/${page ? `${page}/` : ""}`;
+export const path = (lang: Lang, page = '') => `/${lang}/${page ? `${page}/` : ''}`;
 
 /** Localized brand name: short enough for the header, formal in Arabic copy. */
 export const brand: Record<Lang, string> = {
-  en: "Sanad Software",
-  ar: "سَنَد للبرمجيات",
+  en: 'Sanad Software',
+  ar: 'سَنَد للبرمجيات',
 };
 
 export const site = {
-  name: "Sanad Software",
-  url: "https://sanadsoftware.com",
-  email: "hello@sanadsoftware.com",
-  phone: "(800) 555-0194",
-  phoneHref: "tel:+18005550194",
+  name: 'Sanad Software',
+  url: 'https://sanadsoftware.com',
+  email: 'hello@sanadsoftware.com',
+  phone: '(800) 555-0194',
+  phoneHref: 'tel:+18005550194',
 };
 
 type NavCopy = {
@@ -41,26 +40,26 @@ type NavCopy = {
 
 export const nav: Record<Lang, NavCopy> = {
   en: {
-    home: "Home",
-    services: "Services",
-    pricing: "Pricing",
-    projects: "Projects",
-    startProject: "Start a project",
-    viewProjects: "View projects",
-    language: "Language",
-    menu: "Open navigation menu",
-    close: "Close navigation menu",
+    home: 'Home',
+    services: 'Services',
+    pricing: 'Pricing',
+    projects: 'Projects',
+    startProject: 'Start a project',
+    viewProjects: 'View projects',
+    language: 'Language',
+    menu: 'Open navigation menu',
+    close: 'Close navigation menu',
   },
   ar: {
-    home: "الرئيسية",
-    services: "الخدمات",
-    pricing: "الأسعار",
-    projects: "المشاريع",
-    startProject: "ابدأ مشروعك",
-    viewProjects: "عرض المشاريع",
-    language: "اللغة",
-    menu: "افتح قائمة التنقل",
-    close: "أغلق قائمة التنقل",
+    home: 'الرئيسية',
+    services: 'الخدمات',
+    pricing: 'الأسعار',
+    projects: 'المشاريع',
+    startProject: 'ابدأ مشروعك',
+    viewProjects: 'عرض المشاريع',
+    language: 'اللغة',
+    menu: 'افتح قائمة التنقل',
+    close: 'أغلق قائمة التنقل',
   },
 };
 
@@ -79,103 +78,105 @@ type FooterCopy = {
 
 export const footer: Record<Lang, FooterCopy> = {
   en: {
-    blurb:
-      "Software engineering & product studio building reliable SaaS platforms, mobile apps, and operational tools.",
-    badges: ["SOC 2 Type II", "HIPAA Ready"],
-    servicesTitle: "Services",
+    blurb: 'Software engineering & product studio building reliable SaaS platforms, mobile apps, and operational tools.',
+    badges: ['SOC 2 Type II', 'HIPAA Ready'],
+    servicesTitle: 'Services',
     services: [
-      { label: "Product Design & UX", href: "services" },
-      { label: "Web & SaaS Systems", href: "services" },
-      { label: "Mobile & Cloud", href: "services" },
+      { label: 'Product Design & UX', href: 'services' },
+      { label: 'Web & SaaS Systems', href: 'services' },
+      { label: 'Mobile & Cloud', href: 'services' },
     ],
-    companyTitle: "Company",
+    companyTitle: 'Company',
     company: [
-      { label: "Company Projects", href: "projects" },
-      { label: "Engagement Pricing", href: "pricing" },
-      { label: "Engineering Stack", href: "" },
+      { label: 'Company Projects', href: 'projects' },
+      { label: 'Engagement Pricing', href: 'pricing' },
+      { label: 'Engineering Stack', href: '' },
     ],
-    contactTitle: "Get in Touch",
-    contactCta: "Start a project",
-    copyright: "© 2026 Sanad Software, Inc. All rights reserved.",
-    tagline: "Custom Software & Cloud Engineering",
+    contactTitle: 'Get in Touch',
+    contactCta: 'Start a project',
+    copyright: '© 2026 Sanad Software, Inc. All rights reserved.',
+    tagline: 'Custom Software & Cloud Engineering',
   },
   ar: {
-    blurb:
-      "استوديو هندسة برمجيات ومنتجات يبني منصات SaaS وتطبيقات جوال وأدوات تشغيلية موثوقة.",
-    badges: ["SOC 2 Type II", "جاهزون لـ HIPAA"],
-    servicesTitle: "الخدمات",
+    blurb: 'استوديو هندسة برمجيات ومنتجات يبني منصات SaaS وتطبيقات جوال وأدوات تشغيلية موثوقة.',
+    badges: ['SOC 2 Type II', 'جاهزون لـ HIPAA'],
+    servicesTitle: 'الخدمات',
     services: [
-      { label: "تصميم المنتج وتجربة المستخدم", href: "services" },
-      { label: "أنظمة الويب وSaaS", href: "services" },
-      { label: "الجوال والسحابة", href: "services" },
+      { label: 'تصميم المنتج وتجربة المستخدم', href: 'services' },
+      { label: 'أنظمة الويب وSaaS', href: 'services' },
+      { label: 'الجوال والسحابة', href: 'services' },
     ],
-    companyTitle: "الشركة",
+    companyTitle: 'الشركة',
     company: [
-      { label: "مشاريع الشركة", href: "projects" },
-      { label: "أسعار التعاقد", href: "pricing" },
-      { label: "حزمة الهندسة", href: "" },
+      { label: 'مشاريع الشركة', href: 'projects' },
+      { label: 'أسعار التعاقد', href: 'pricing' },
+      { label: 'حزمة الهندسة', href: '' },
     ],
-    contactTitle: "تواصل معنا",
-    contactCta: "ابدأ مشروعك",
-    copyright: "© 2026 سَنَد للبرمجيات. جميع الحقوق محفوظة.",
-    tagline: "برمجيات مخصّصة وهندسة سحابية",
+    contactTitle: 'تواصل معنا',
+    contactCta: 'ابدأ مشروعك',
+    copyright: '© 2026 سَنَد للبرمجيات. جميع الحقوق محفوظة.',
+    tagline: 'برمجيات مخصّصة وهندسة سحابية',
   },
 };
 
 export const meta: Record<
   Lang,
-  { home: { title: string; description: string }; services: { title: string; description: string }; pricing: { title: string; description: string }; projects: { title: string; description: string }; pharmatech: { title: string; description: string } }
+  {
+    home: { title: string; description: string };
+    services: { title: string; description: string };
+    pricing: { title: string; description: string };
+    projects: { title: string; description: string };
+    pharmatech: { title: string; description: string };
+  }
 > = {
   en: {
     home: {
-      title: "Sanad Software — Custom Software & Product Engineering",
+      title: 'Sanad Software — Custom Software & Product Engineering',
       description:
-        "Sanad Software is a full-cycle software company building SaaS platforms, mobile apps, and operational systems for healthcare, fintech, and logistics teams.",
+        'Sanad Software is a full-cycle software company building SaaS platforms, mobile apps, and operational systems for healthcare, fintech, and logistics teams.',
     },
     services: {
-      title: "Services — Sanad Software",
+      title: 'Services — Sanad Software',
       description:
-        "End-to-end software design, engineering, and cloud operations: web & SaaS, mobile apps, cloud architecture, and compliance-ready integrations.",
+        'End-to-end software design, engineering, and cloud operations: web & SaaS, mobile apps, cloud architecture, and compliance-ready integrations.',
     },
     pricing: {
-      title: "Pricing — Sanad Software",
+      title: 'Pricing — Sanad Software',
       description:
-        "Flexible engagement models for MVPs and scaling teams: fixed-scope MVP squads, dedicated product teams, and enterprise partnerships.",
+        'Flexible engagement models for MVPs and scaling teams: fixed-scope MVP squads, dedicated product teams, and enterprise partnerships.',
     },
     projects: {
-      title: "Projects — Sanad Software",
-      description:
-        "Software products we have designed, built, and scaled across healthcare, fintech, and mobile logistics.",
+      title: 'Projects — Sanad Software',
+      description: 'Software products we have designed, built, and scaled across healthcare, fintech, and mobile logistics.',
     },
     pharmatech: {
-      title: "Pharmatech — Pharmacy Operations, In One Clear View",
-      description: "A pharmacy management platform concept for prescription workflow, inventory, and multi-location operations.",
+      title: 'Pharmatech — Pharmacy Operations, In One Clear View',
+      description:
+        'A pharmacy management platform concept for prescription workflow, inventory, and multi-location operations.',
     },
   },
   ar: {
     home: {
-      title: "سَنَد للبرمجيات — برمجيات مخصّصة وهندسة منتجات",
+      title: 'سَنَد للبرمجيات — برمجيات مخصّصة وهندسة منتجات',
       description:
-        "سَنَد للبرمجيات شركة برمجيات متكاملة تبني منصات SaaS وتطبيقات جوال وأنظمة تشغيلية لفرق الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
+        'سَنَد للبرمجيات شركة برمجيات متكاملة تبني منصات SaaS وتطبيقات جوال وأنظمة تشغيلية لفرق الرعاية الصحية والتقنية المالية والخدمات اللوجستية.',
     },
     services: {
-      title: "الخدمات — سَنَد للبرمجيات",
+      title: 'الخدمات — سَنَد للبرمجيات',
       description:
-        "تصميم وهندسة وتشغيل سحابي متكامل للبرمجيات: الويب وSaaS، تطبيقات الجوال، البنية السحابية، والتكاملات الجاهزة للامتثال.",
+        'تصميم وهندسة وتشغيل سحابي متكامل للبرمجيات: الويب وSaaS، تطبيقات الجوال، البنية السحابية، والتكاملات الجاهزة للامتثال.',
     },
     pricing: {
-      title: "الأسعار — سَنَد للبرمجيات",
-      description:
-        "نماذج تعاقد مرنة للفرق الناشئة والنامية: فرق MVP بنطاق ثابت، فرق منتج مخصّصة، وشراكات مؤسسية.",
+      title: 'الأسعار — سَنَد للبرمجيات',
+      description: 'نماذج تعاقد مرنة للفرق الناشئة والنامية: فرق MVP بنطاق ثابت، فرق منتج مخصّصة، وشراكات مؤسسية.',
     },
     projects: {
-      title: "المشاريع — سَنَد للبرمجيات",
-      description:
-        "منتجات برمجية صمّمناها وبنيناها ووسّعناها في الرعاية الصحية والتقنية المالية والخدمات اللوجستية.",
+      title: 'المشاريع — سَنَد للبرمجيات',
+      description: 'منتجات برمجية صمّمناها وبنيناها ووسّعناها في الرعاية الصحية والتقنية المالية والخدمات اللوجستية.',
     },
     pharmatech: {
-      title: "Pharmatech — إدارة الصيدلية برؤية واضحة",
-      description: "تصوّر لمنصة إدارة صيدليات تربط سير الوصفات والمخزون والعمليات متعددة الفروع.",
+      title: 'Pharmatech — إدارة الصيدلية برؤية واضحة',
+      description: 'تصوّر لمنصة إدارة صيدليات تربط سير الوصفات والمخزون والعمليات متعددة الفروع.',
     },
   },
 };
