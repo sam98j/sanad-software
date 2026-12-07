@@ -21,8 +21,8 @@ content model and design language lives in [AGENTS.md](./AGENTS.md).
    (which builds the site and serves it on port 4322).
 4. Open a pull request against `master` and fill in the template. Keep PRs small
    and focused; include before/after screenshots for UI changes.
-5. Wait for the `check`, `e2e` and `build` CI jobs to pass, resolve review
-   conversations, then **squash-merge**. The PR title becomes the commit message.
+5. Confirm `npm run test:all` passes locally, resolve review conversations, then
+   **squash-merge**. The PR title becomes the commit message.
 6. Delete the branch after merge.
 
 ## Rules
@@ -31,7 +31,7 @@ content model and design language lives in [AGENTS.md](./AGENTS.md).
   go through a PR.
 - Do not commit `dist/`, `.astro/`, `node_modules/`, coverage or Playwright
   artifacts. These are ignored already.
-- Never commit secrets, tokens or `.env` files. Use GitHub Actions secrets.
+- Never commit secrets, tokens or `.env` files; keep credentials out of the repo.
 - Do not force-push shared branches. On your own branch, use
   `git push --force-with-lease` after a rebase.
 - Keep history linear: rebase on `master`, squash-merge PRs, no merge commits on
@@ -54,10 +54,6 @@ or delete a published tag.
 ## Repository settings (one-time, when the remote is created)
 
 - Default branch: `master`.
-- Protect `master`: require a PR, require the `check`, `e2e` and `build` status
-  checks, require conversation resolution, block force-pushes and deletion, and
-  require linear history.
-- Enable Dependabot for npm and GitHub Actions, plus secret scanning / push
-  protection if the plan allows it.
-- Keep the Actions token read-only by default (`permissions: contents: read` is
-  already set in the workflow).
+- Protect `master`: require a PR, require conversation resolution, block
+  force-pushes and deletion, and require linear history. There are no status
+  checks — verification is `npm run test:all` locally.

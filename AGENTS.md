@@ -53,9 +53,7 @@ src/data/projects.ts        project cards, quote, CTA
 src/styles/global.css       @theme tokens, base styles, shared component classes
 tests/unit/                 Vitest: i18n parity, pricing data, helpers, font stacks
 tests/e2e/                  Playwright: pages, SEO, RTL, menu/tabs/filters/billing
-.github/workflows/ci.yml    CI: check + unit, E2E, build
 .github/pull_request_template.md
-.github/dependabot.yml      weekly npm updates, monthly Actions updates
 CONTRIBUTING.md             branch, commit, PR and release workflow
 vitest.config.ts            unit test config
 playwright.config.ts        E2E config (build + preview on :4322)
@@ -283,20 +281,20 @@ and state. Respect `prefers-reduced-motion` (already handled globally).
 
 ### Pull requests
 
-- All changes go through a PR against `master`, even for solo work. This is the CI
-  gate and the reviewable record of the change.
+- All changes go through a PR against `master`, even for solo work. The PR is the
+  reviewable record of the change.
 - After pushing a new branch, create its PR immediately with GitHub CLI or the
-  GitHub web interface. Enable automatic squash-merge after required checks pass:
-  `gh pr merge <number> --auto --squash --delete-branch`.
+  GitHub web interface. There is no hosted CI, so verify locally first and then
+  squash-merge: `gh pr merge <number> --squash --delete-branch`.
 - Do not merge directly to `master`, and do not use administrator bypasses or
-  disable required checks to force a merge. If auto-merge cannot be enabled,
-  report the blocking rule and wait for direction.
+  disable branch protection to force a merge. If the merge is blocked, report the
+  rule and wait for direction.
 - Keep PRs small and single-purpose. Fill in
   `.github/pull_request_template.md`: what/why, type, test plan, screenshots for
   UI changes, linked issue.
 - The PR title must be a valid Conventional Commit — it becomes the squash commit
   message.
-- Merge only when `check`, `e2e` and `build` pass and conversations are resolved.
+- Merge only when `npm run test:all` passes locally and conversations are resolved.
   Use **squash merge** (one commit per PR) and delete the source branch.
 - For UI changes, include before/after screenshots of `/en/` and `/ar/` (desktop
   and mobile) and confirm RTL still looks right.
@@ -325,23 +323,15 @@ and state. Respect `prefers-reduced-motion` (already handled globally).
   `git tag -a v1.2.3 -m "v1.2.3"` then `git push origin v1.2.3`.
 - Create the matching GitHub Release from the tag with generated notes. Never
   move or delete a published tag.
-- Deploy the static `dist/` produced by CI (artifact `dist`) or let the hosting
+- Deploy the static `dist/` produced by `npm run build`, or let the hosting
   integration build `npm run build`.
 
-### GitHub configuration and CI
+### GitHub configuration
 
-- `.github/workflows/ci.yml` runs on every PR and push to `master`:
-  - `check` — `npm ci`, `astro check`, Vitest unit tests
-  - `e2e` — Chromium install, Playwright suite, report artifacts on failure
-  - `build` — production `astro build`, `dist/` artifact
-- Required status checks on `master`: `check`, `e2e`, `build`. Also enable:
-  require a PR before merging, require conversation resolution, require linear
-  history, block force-pushes and deletions.
-- Keep workflow permissions least-privilege (`contents: read` is set). Pin actions
-  to a major version (`@v4`) and bump them deliberately.
-- Enable Dependabot for npm and GitHub Actions (`.github/dependabot.yml`); review
-  dependency PRs like code. Never put secrets in workflow files, logs or PR
-  descriptions.
+- There is no hosted CI workflow. Run `npm run test:all` locally before pushing and
+  report the result in the PR; do not merge known-failing code.
+- Protect `master`: require a PR before merging, require conversation resolution,
+  require linear history, and block force-pushes and deletions.
 - Keep the repository description/topics current and the default branch set to
   `master` once a remote exists.
 
