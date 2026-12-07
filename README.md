@@ -6,7 +6,7 @@ Stitch project **“Software Company Responsive Website”**.
 - **Framework:** Astro 5 (static output, zero client JS except small interactions)
 - **Styling:** Tailwind CSS 4 with design tokens in `src/styles/global.css`
 - **Languages:** `/en/…` and `/ar/…`, full RTL support
-- **Fonts:** Outfit + Instrument Sans (Latin), IBM Plex Sans Arabic (Arabic), Source Code Pro (mono)
+- **Fonts:** Thmanyah Sans (primary, self-hosted, Latin + Arabic), Outfit + Instrument Sans + Source Code Pro (fallbacks)
 
 ## Getting started
 
