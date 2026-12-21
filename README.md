@@ -31,6 +31,8 @@ the site and serves it on port 4322, so it can run next to a dev server.
 | `/en/services/`, `/ar/services/` | Services |
 | `/en/pricing/`, `/ar/pricing/` | Pricing |
 | `/en/projects/`, `/ar/projects/` | Projects |
+| `/en/projects/pharmatech/`, `/ar/projects/pharmatech/` | Pharmatech case study |
+| `/en/projects/pharmatech-pharmacy-management-pos/`, `/ar/projects/pharmatech-pharmacy-management-pos/` | PharmaTech POS case study |
 | `/` | Redirects to `/en/` |
 | `/404.html` | Not found |
 
@@ -45,6 +47,8 @@ src/data/home.ts      hero, stack, project cards, process table, CTA
 src/data/services.ts  service tabs and delivery steps
 src/data/pricing.ts   tiers, prices, comparison table
 src/data/projects.ts  case-study cards, quote, CTA
+src/data/pharmatech.ts  Pharmatech case study copy and mockups
+src/data/pharmatechPos.ts  PharmaTech POS case study copy and screen manifest
 ```
 
 Add or change a string in both `en` and `ar`; the pages pick it up automatically.

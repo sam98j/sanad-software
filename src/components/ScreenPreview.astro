@@ -1,0 +1,112 @@
+---
+import Shot from "./Shot.astro";
+import type { ScreenGroup } from "../data/pharmatechPos";
+import type { Lang } from "../data/site";
+
+interface Props {
+  group: ScreenGroup;
+  lang: Lang;
+  labels: { previewLabel: string; previewEn: string; previewAr: string };
+  /** Browser-style chrome used for the hero visual. */
+  chrome?: boolean;
+  sizes?: string;
+  priority?: boolean;
+}
+
+const {
+  group,
+  lang,
+  labels,
+  chrome = false,
+  sizes = "(min-width: 1024px) 55vw, 100vw",
+  priority = false,
+} = Astro.props;
+
+// Show the active site locale first, so Arabic pages open on the Arabic UI.
+const variants = [...group.variants].sort(
+  (a, b) => Number(b.lang === lang) - Number(a.lang === lang),
+);
+const hasToggle = variants.length > 1;
+const label = (variantLang: Lang) =>
+  variantLang === "ar" ? labels.previewAr : labels.previewEn;
+---
+
+<figure
+  data-tab-group
+  class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest shadow-sm overflow-hidden"
+>
+  <div
+    class="flex flex-wrap items-center justify-between gap-gutter-sm px-3 py-2.5 border-b border-light-outline-variant bg-light-surface-container-low"
+  >
+    {
+      chrome ? (
+        <div class="flex items-center gap-1.5" aria-hidden="true">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+        </div>
+      ) : (
+        <p class="font-label text-label-sm text-light-on-surface-variant">{group.caption}</p>
+      )
+    }
+    {
+      hasToggle && (
+        <div
+          role="tablist"
+          aria-label={labels.previewLabel}
+          class="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-light-surface border border-light-outline-variant"
+        >
+          {variants.map((variant, i) => (
+            <button
+              type="button"
+              role="tab"
+              data-tab
+              id={`${group.id}-tab-${variant.lang}`}
+              aria-controls={`${group.id}-panel-${variant.lang}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+              class:list={[
+                "px-3 py-1 rounded-full font-label text-label-sm transition-colors duration-[120ms]",
+                i === 0
+                  ? "bg-light-secondary-container text-light-on-secondary-container"
+                  : "text-light-on-surface-variant hover:text-light-on-surface",
+              ]}
+            >
+              {label(variant.lang)}
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <div>
+    {
+      variants.map((variant, i) => (
+        <div
+          id={`${group.id}-panel-${variant.lang}`}
+          role={hasToggle ? "tabpanel" : undefined}
+          aria-labelledby={hasToggle ? `${group.id}-tab-${variant.lang}` : undefined}
+          tabindex={hasToggle ? "0" : undefined}
+          data-panel
+          hidden={hasToggle && i !== 0}
+        >
+          <Shot
+            src={variant.src}
+            alt={variant.alt}
+            sizes={sizes}
+            priority={priority && i === 0}
+          />
+        </div>
+      ))
+    }
+  </div>
+
+  {
+    chrome && (
+      <figcaption class="px-3 py-2.5 border-t border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+        {group.caption}
+      </figcaption>
+    )
+  }
+</figure>

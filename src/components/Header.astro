@@ -1,16 +1,17 @@
 ---
-import { brand, nav, otherLang, path, type Lang } from "../data/site";
+import { brand, nav, otherLang, path, routes, type Lang, type PageKey } from "../data/site";
 
 interface Props {
   lang: Lang;
-  page: "" | "services" | "pricing" | "projects" | "pharmatech";
+  page: PageKey;
 }
 
 const { lang, page } = Astro.props;
 const t = nav[lang];
 const swap = otherLang(lang);
-const swapHref = path(swap, page === "pharmatech" ? "projects/pharmatech" : page);
-const activePage = page === "pharmatech" ? "projects" : page;
+const swapHref = path(swap, routes[page]);
+// Both case studies live under /projects/, so keep that nav item active on them.
+const activePage = routes[page].split("/")[0];
 
 const items = [
   { key: "", label: t.home },

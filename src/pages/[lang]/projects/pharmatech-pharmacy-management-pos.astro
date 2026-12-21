@@ -1,0 +1,276 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ScreenPreview from "../../../components/ScreenPreview.astro";
+import { pharmatechPos } from "../../../data/pharmatechPos";
+import { path, type Lang } from "../../../data/site";
+
+const { lang } = Astro.params as { lang: Lang };
+const c = pharmatechPos[lang];
+
+const pairSizes = "(min-width: 1024px) 55vw, 100vw";
+const gridSizes = "(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "ar" } }];
+}
+---
+
+<Base lang={lang} page="pharmatech-pos">
+  <!-- Hero -->
+  <section class="border-b border-light-outline-variant bg-light-surface">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section md:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
+    >
+      <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md text-start">
+        <a
+          href={path(lang, "projects")}
+          class="inline-flex items-center gap-2 font-label text-label-sm text-light-primary"
+        >
+          <span class="material-symbols-outlined rtl-flip" aria-hidden="true">arrow_back</span>
+          {c.ui.allProjects}
+        </a>
+        <span
+          class="px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm"
+        >
+          {c.hero.eyebrow}
+        </span>
+        <h1
+          class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
+        >
+          {c.hero.title}
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
+          {c.hero.description}
+        </p>
+
+        <ul class="flex flex-wrap gap-2">
+          {
+            c.hero.badges.map((badge) => (
+              <li class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-label text-label-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">
+                  check_circle
+                </span>
+                {badge}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <a
+            href={path(lang, "pricing")}
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg transition-colors duration-[120ms] hover:bg-accent"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">play_circle</span>
+            <span>{c.hero.primaryCta}</span>
+          </a>
+          <a
+            href={path(lang, "services")}
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-[120ms] hover:bg-light-tertiary"
+          >
+            <span>{c.hero.secondaryCta}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 min-w-0">
+        <ScreenPreview
+          group={c.hero.screen}
+          lang={lang}
+          labels={c.ui}
+          chrome
+          priority
+          sizes="(min-width: 1024px) 720px, 100vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick facts -->
+  <section class="py-gutter-lg bg-light-surface-container-low border-b border-light-outline-variant">
+    <dl
+      class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-2 lg:grid-cols-4 gap-gutter-md"
+    >
+      {
+        c.facts.map((fact) => (
+          <div class="text-start">
+            <dt class="font-label text-label-sm text-light-on-surface-variant">{fact.label}</dt>
+            <dd class="font-title text-title-md text-light-on-surface">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- The challenge -->
+  <section class="py-section md:py-section-lg bg-light-surface">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="max-w-3xl flex flex-col gap-gutter-xs text-start">
+        <span class="font-label text-label-sm text-success">{c.challenge.eyebrow}</span>
+        <h2 class="font-display text-headline-md text-light-on-surface text-balance">
+          {c.challenge.title}
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {c.challenge.body}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        {
+          c.challenge.items.map((item) => (
+            <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex gap-gutter-md text-start">
+              <span class="font-mono text-title-lg text-success tabular-nums">{item.step}</span>
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">{item.title}</h3>
+                <p class="mt-2 font-body text-body-md text-light-on-surface-variant">{item.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution pillars -->
+  <section class="py-section md:py-section-lg bg-light-surface-container-low border-y border-light-outline-variant">
+    <div
+      class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-md"
+    >
+      <span class="font-label text-label-sm text-success">{c.pillarsIntro.eyebrow}</span>
+      <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+        {c.pillarsIntro.title}
+      </h2>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+        {c.pillarsIntro.body}
+      </p>
+    </div>
+  </section>
+
+  {
+    c.pillars.map((pillar, i) => {
+      const pairs = pillar.screens.filter((group) => group.variants.length > 1);
+      const singles = pillar.screens.filter((group) => group.variants.length === 1);
+      return (
+        <section
+          class:list={[
+            "py-section md:py-section-lg border-b border-light-outline-variant",
+            i % 2 === 0 ? "bg-light-surface" : "bg-light-surface-container-low",
+          ]}
+        >
+          <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md text-start">
+              <div class="flex items-center gap-gutter-sm">
+                <span
+                  class="w-10 h-10 rounded-full bg-light-tertiary-container text-light-on-tertiary-container grid place-items-center material-symbols-outlined"
+                  aria-hidden="true"
+                >
+                  {pillar.icon}
+                </span>
+                <span class="font-mono text-mono-md text-success tabular-nums">{pillar.step}</span>
+              </div>
+              <h2 class="font-display text-headline-md text-light-on-surface text-balance">
+                {pillar.title}
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">{pillar.summary}</p>
+
+              <ul class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+                {pillar.points.map((point) => (
+                  <li class="flex gap-gutter-sm">
+                    <span
+                      class="material-symbols-outlined text-[18px] text-success mt-0.5"
+                      aria-hidden="true"
+                    >
+                      check_circle
+                    </span>
+                    <div>
+                      <h3 class="font-title text-title-md text-light-on-surface">{point.title}</h3>
+                      <p class="mt-1 font-body text-body-sm text-light-on-surface-variant">
+                        {point.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              {pairs.map((group) => (
+                <ScreenPreview group={group} lang={lang} labels={c.ui} sizes={pairSizes} />
+              ))}
+              {singles.length > 0 && (
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  {singles.map((group) => (
+                    <ScreenPreview group={group} lang={lang} labels={c.ui} sizes={gridSizes} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <!-- Technical architecture -->
+  <section class="py-section md:py-section-lg bg-light-surface">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="max-w-3xl flex flex-col gap-gutter-xs text-start">
+        <span class="font-label text-label-sm text-success">{c.architecture.eyebrow}</span>
+        <h2 class="font-display text-headline-md text-light-on-surface text-balance">
+          {c.architecture.title}
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {c.architecture.body}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        {
+          c.architecture.items.map((item) => (
+            <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm text-start">
+              <span
+                class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container grid place-items-center material-symbols-outlined"
+                aria-hidden="true"
+              >
+                {item.icon}
+              </span>
+              <h3 class="mt-gutter-md font-headline text-title-lg text-light-on-surface">
+                {item.title}
+              </h3>
+              <p class="mt-2 font-body text-body-md text-light-on-surface-variant">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <ul class="flex flex-wrap items-center gap-2 border-t border-light-outline-variant pt-gutter-lg">
+        {
+          c.architecture.tags.map((tag) => (
+            <li class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface">
+              {tag}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="py-section md:py-section-lg bg-light-secondary-container text-light-on-secondary-container">
+    <div
+      class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl text-center flex flex-col items-center gap-gutter-md"
+    >
+      <h2 class="font-display text-display-md-mobile md:text-display-md text-balance">
+        {c.cta.title}
+      </h2>
+      <p class="font-body text-body-lg max-w-2xl text-pretty">{c.cta.body}</p>
+      <a
+        href={path(lang, "pricing")}
+        class="inline-flex items-center gap-2 rounded-full bg-light-primary px-gutter-xl py-3.5 font-label text-label-lg text-light-on-primary hover:bg-light-tertiary transition-colors duration-[120ms]"
+      >
+        {c.cta.button}
+        <span class="material-symbols-outlined rtl-flip" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </section>
+</Base>

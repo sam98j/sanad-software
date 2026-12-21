@@ -12,6 +12,18 @@ export const dir = (lang: Lang) => (lang === 'ar' ? 'rtl' : 'ltr');
 /** Locale-aware path helper: path("ar", "services") -> "/ar/services/" */
 export const path = (lang: Lang, page = '') => `/${lang}/${page ? `${page}/` : ''}`;
 
+/** Page keys used by the layout and header, mapped to their locale-free route. */
+export const routes = {
+  '': '',
+  services: 'services',
+  pricing: 'pricing',
+  projects: 'projects',
+  pharmatech: 'projects/pharmatech',
+  'pharmatech-pos': 'projects/pharmatech-pharmacy-management-pos',
+} as const;
+
+export type PageKey = keyof typeof routes;
+
 /** Localized brand name: short enough for the header, formal in Arabic copy. */
 export const brand: Record<Lang, string> = {
   en: 'Sanad Software',
@@ -127,6 +139,7 @@ export const meta: Record<
     pricing: { title: string; description: string };
     projects: { title: string; description: string };
     pharmatech: { title: string; description: string };
+    'pharmatech-pos': { title: string; description: string };
   }
 > = {
   en: {
@@ -154,6 +167,11 @@ export const meta: Record<
       description:
         'A pharmacy management platform concept for prescription workflow, inventory, and multi-location operations.',
     },
+    'pharmatech-pos': {
+      title: 'PharmaTech — Offline-First Pharmacy POS & Operations System | Case Study',
+      description:
+        'How we engineered an offline-first, bilingual (Arabic/English) desktop POS, clinical inventory, and cash-control platform tailored for high-volume MENA pharmacies.',
+    },
   },
   ar: {
     home: {
@@ -177,6 +195,11 @@ export const meta: Record<
     pharmatech: {
       title: 'Pharmatech — إدارة الصيدلية برؤية واضحة',
       description: 'تصوّر لمنصة إدارة صيدليات تربط سير الوصفات والمخزون والعمليات متعددة الفروع.',
+    },
+    'pharmatech-pos': {
+      title: 'فارماتك (PharmaTech) — نظام نقاط البيع وإدارة الصيدليات دون اتصال بالإنترنت | دراسة حالة',
+      description:
+        'دراسة حالة لتطوير نظام مكتبي ثنائي اللغة (عربي/إنجليزي) يعمل دون إنترنت لإدارة نقاط البيع، المخزون الدوائي بالمادة الفعّالة، وتصفية الصندوق والورديات لصيدليات الشرق الأوسط.',
     },
   },
 };
