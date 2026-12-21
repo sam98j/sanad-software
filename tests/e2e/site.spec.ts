@@ -14,7 +14,6 @@ const pages = [
   "services",
   "pricing",
   "projects",
-  "projects/pharmatech",
   "projects/pharmatech-pharmacy-management-pos",
 ] as const;
 
@@ -64,22 +63,6 @@ test("language switcher works in the other direction", async ({ page }) => {
   await page.getByRole("link", { name: "اللغة: English" }).click();
   await page.waitForURL("**/en/pricing/");
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-});
-
-test("Pharmatech showcase keeps the localized route and renders the product mockups", async ({ page }) => {
-  await page.goto("/en/projects/pharmatech/");
-  await expect(page.getByRole("heading", { name: "A clearer way to run every pharmacy day." })).toBeVisible();
-  await expect(page.getByLabel("Pharmatech dashboard product mockup")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "The screens that carry the day." })).toBeVisible();
-  await expect(page.getByLabel("Pharmatech inventory health screen")).toBeVisible();
-  await expect(page.getByLabel("Pharmatech store performance screen")).toBeVisible();
-  await expect(page.getByText("Amoxicillin 500mg")).toBeVisible();
-  await page.getByRole("link", { name: "Language: العربية" }).click();
-  await page.waitForURL("**/ar/projects/pharmatech/");
-  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator("h1")).toHaveText("إدارة يوم الصيدلية برؤية أوضح.");
-  await expect(page.getByLabel("شاشة حالة المخزون في Pharmatech")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "الشاشات التي تحمل يوم العمل." })).toBeVisible();
 });
 
 test("PharmaTech POS case study follows the active locale and toggles EN/AR previews", async ({

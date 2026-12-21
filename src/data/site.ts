@@ -18,7 +18,6 @@ export const routes = {
   services: 'services',
   pricing: 'pricing',
   projects: 'projects',
-  pharmatech: 'projects/pharmatech',
   'pharmatech-pos': 'projects/pharmatech-pharmacy-management-pos',
 } as const;
 
@@ -138,7 +137,6 @@ export const meta: Record<
     services: { title: string; description: string };
     pricing: { title: string; description: string };
     projects: { title: string; description: string };
-    pharmatech: { title: string; description: string };
     'pharmatech-pos': { title: string; description: string };
   }
 > = {
@@ -161,11 +159,6 @@ export const meta: Record<
     projects: {
       title: 'Projects — Sanad Software',
       description: 'Software products we have designed, built, and scaled across healthcare, fintech, and mobile logistics.',
-    },
-    pharmatech: {
-      title: 'Pharmatech — Pharmacy Operations, In One Clear View',
-      description:
-        'A pharmacy management platform concept for prescription workflow, inventory, and multi-location operations.',
     },
     'pharmatech-pos': {
       title: 'PharmaTech — Offline-First Pharmacy POS & Operations System | Case Study',
@@ -191,10 +184,6 @@ export const meta: Record<
     projects: {
       title: 'المشاريع — سَنَد للبرمجيات',
       description: 'منتجات برمجية صمّمناها وبنيناها ووسّعناها في الرعاية الصحية والتقنية المالية والخدمات اللوجستية.',
-    },
-    pharmatech: {
-      title: 'Pharmatech — إدارة الصيدلية برؤية واضحة',
-      description: 'تصوّر لمنصة إدارة صيدليات تربط سير الوصفات والمخزون والعمليات متعددة الفروع.',
     },
     'pharmatech-pos': {
       title: 'فارماتك (PharmaTech) — نظام نقاط البيع وإدارة الصيدليات دون اتصال بالإنترنت | دراسة حالة',

@@ -41,21 +41,6 @@ export const projects: Record<Lang, Projects> = {
     cards: [
       {
         filter: "healthcare",
-        category: "Healthcare SaaS",
-        metric: "420+ stores",
-        name: "Pharmatech Pharmacy Management",
-        description:
-          "Cloud e-prescribing, NDC lot inventory, and PBM margin auditing built for multi-location pharmacy owners.",
-        image: "/images/pharmatech.jpg",
-        alt: "Pharmatech Pharmacy Management System",
-        href: "pharmatech",
-        stats: [
-          { value: "14.2s", label: "Avg verify time", tone: "blue" },
-          { value: "99.4%", label: "Clean claims", tone: "green" },
-        ],
-      },
-      {
-        filter: "healthcare",
         category: "Pharmacy POS",
         metric: "Offline-first",
         name: "PharmaTech — Pharmacy POS & Clinical Inventory System",
@@ -121,21 +106,6 @@ export const projects: Record<Lang, Projects> = {
       ],
     },
     cards: [
-      {
-        filter: "healthcare",
-        category: "SaaS للرعاية الصحية",
-        metric: "أكثر من 420 متجرًا",
-        name: "Pharmatech لإدارة الصيدليات",
-        description:
-          "وصفات إلكترونية سحابية، ومخزون دفعات NDC، وتدقيق هوامش PBM مصمّم لأصحاب الصيدليات متعددة الفروع.",
-        image: "/images/pharmatech.jpg",
-        alt: "نظام Pharmatech لإدارة الصيدليات",
-        href: "pharmatech",
-        stats: [
-          { value: "14.2 ثانية", label: "متوسط وقت التحقق", tone: "blue" },
-          { value: "99.4%", label: "مطالبات سليمة", tone: "green" },
-        ],
-      },
       {
         filter: "healthcare",
         category: "نقاط بيع الصيدليات",

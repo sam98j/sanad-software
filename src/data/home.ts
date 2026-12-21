@@ -64,7 +64,8 @@ type Home = {
 };
 
 const images = {
-  pharmatech: "/images/pharmatech.jpg",
+  pharmatechPos: "/images/pharmatech-pos/01-pos-counter-en-1440.webp",
+  pharmatechPosAr: "/images/pharmatech-pos/02-pos-counter-ar-1440.webp",
   vaultpay: "/images/vaultpay.jpg",
   fleetpulse: "/images/fleetpulse.jpg",
 };
@@ -96,8 +97,8 @@ export const home: Record<Lang, Home> = {
         ],
         projects: [
           {
-            name: "Pharmatech Pharmacy Management",
-            meta: "Healthcare SaaS · pharmacy operations",
+            name: "PharmaTech POS & Operations",
+            meta: "Healthcare · offline-first pharmacy POS",
             badge: "Live",
             tone: "green",
           },
@@ -139,14 +140,14 @@ export const home: Record<Lang, Home> = {
       ],
       cards: [
         {
-          category: "Healthcare SaaS",
-          metric: "420+ stores",
-          name: "Pharmatech Pharmacy Management",
+          category: "Pharmacy POS",
+          metric: "Offline-first",
+          name: "PharmaTech — Pharmacy POS & Clinical Inventory System",
           description:
-            "A connected pharmacy operations platform for prescriptions, inventory, teams, and performance across every location.",
-          image: images.pharmatech,
-          alt: "Pharmatech Pharmacy Management System",
-          href: "projects/pharmatech",
+            "An offline-first, bilingual (Arabic/English) desktop platform built for zero-downtime pharmacy counters—combining barcode POS, active-ingredient cataloging, supervisor PIN overrides, and shift cash reconciliation.",
+          image: images.pharmatechPos,
+          alt: "PharmaTech point of sale counter in English",
+          href: "projects/pharmatech-pharmacy-management-pos",
         },
         {
           category: "FinTech",
@@ -172,13 +173,13 @@ export const home: Record<Lang, Home> = {
       spotlights: [
         {
           eyebrow: "Flagship Healthcare Project",
-          title: "Pharmatech Pharmacy Management System",
+          title: "PharmaTech — Pharmacy POS & Clinical Inventory System",
           description:
-            "A single workspace for prescription flow, stock health, and store performance, designed to give pharmacy teams a clearer view of every shift.",
+            "An offline-first, bilingual desktop platform built for zero-downtime pharmacy counters—barcode POS, active-ingredient inventory, supervisor PIN overrides, and shift cash reconciliation.",
           link: "Read full project breakdown",
-          href: "projects/pharmatech",
-          image: images.pharmatech,
-          alt: "Pharmatech Pharmacy Management System in production",
+          href: "projects/pharmatech-pharmacy-management-pos",
+          image: images.pharmatechPos,
+          alt: "PharmaTech point of sale counter in English",
         },
         {
           eyebrow: "Flagship FinTech Project",
@@ -252,8 +253,8 @@ export const home: Record<Lang, Home> = {
         ],
         projects: [
           {
-            name: "Pharmatech لإدارة الصيدليات",
-            meta: "SaaS للرعاية الصحية · تشغيل الصيدليات",
+            name: "فارماتك لنقاط البيع والتشغيل",
+            meta: "الرعاية الصحية · نقاط بيع صيدليات دون إنترنت",
             badge: "مباشر",
             tone: "green",
           },
@@ -294,14 +295,14 @@ export const home: Record<Lang, Home> = {
       ],
       cards: [
         {
-          category: "SaaS للرعاية الصحية",
-          metric: "أكثر من 420 متجرًا",
-          name: "Pharmatech لإدارة الصيدليات",
+          category: "نقاط بيع الصيدليات",
+          metric: "يعمل دون إنترنت",
+          name: "فارماتك (PharmaTech) — نظام إدارة الصيدليات ونقاط البيع",
           description:
-            "منصة مترابطة لإدارة الوصفات والمخزون والفرق والأداء عبر جميع الفروع.",
-          image: images.pharmatech,
-          alt: "نظام Pharmatech لإدارة الصيدليات",
-          href: "projects/pharmatech",
+            "نظام مكتبي ثنائي اللغة (عربي/إنجليزي) يعمل بكفاءة تامة دون إنترنت؛ يجمع بين سرعة البيع بالباركود، وإدارة الأدوية بالمادة الفعّالة، وموافقات المشرفين الفورية، وتصفية الصندوق بدقة في كل وردية.",
+          image: images.pharmatechPosAr,
+          alt: "واجهة نقطة البيع في نظام فارماتك باللغة العربية",
+          href: "projects/pharmatech-pharmacy-management-pos",
         },
         {
           category: "تقنية مالية",
@@ -327,13 +328,13 @@ export const home: Record<Lang, Home> = {
       spotlights: [
         {
           eyebrow: "مشروع الرعاية الصحية الرائد",
-          title: "نظام Pharmatech لإدارة الصيدليات",
+          title: "فارماتك (PharmaTech) — نظام إدارة الصيدليات ونقاط البيع",
           description:
-            "مساحة عمل موحّدة لتدفق الوصفات ومتابعة المخزون وأداء الفروع، تمنح فرق الصيدليات رؤية أوضح لكل وردية.",
+            "نظام مكتبي ثنائي اللغة يعمل دون إنترنت، مصمّم لصيدليات لا تتوقف عند نقطة البيع؛ يجمع بين البيع بالباركود، والمخزون بالمادة الفعّالة، وموافقات المشرفين برمز PIN، وتصفية الصندوق.",
           link: "اقرأ تفاصيل المشروع كاملة",
-          href: "projects/pharmatech",
-          image: images.pharmatech,
-          alt: "نظام Pharmatech في بيئة الإنتاج",
+          href: "projects/pharmatech-pharmacy-management-pos",
+          image: images.pharmatechPosAr,
+          alt: "واجهة نقطة البيع في نظام فارماتك باللغة العربية",
         },
         {
           eyebrow: "مشروع التقنية المالية الرائد",
