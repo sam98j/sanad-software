@@ -66,6 +66,8 @@ type Home = {
 const images = {
   pharmatechPos: "/images/pharmatech-pos/cover-en.webp",
   pharmatechPosAr: "/images/pharmatech-pos/cover-ar.webp",
+  almeenu: "/images/almeenu/cover-en.webp",
+  almeenuAr: "/images/almeenu/cover-ar.webp",
 };
 
 export const home: Record<Lang, Home> = {
@@ -97,6 +99,12 @@ export const home: Record<Lang, Home> = {
           {
             name: "PharmaTech POS & Operations",
             meta: "Healthcare · offline-first pharmacy POS",
+            badge: "Live",
+            tone: "green",
+          },
+          {
+            name: "Almeenu QR Menu & Operations",
+            meta: "Hospitality · QR digital menu & restaurant management",
             badge: "Live",
             tone: "green",
           },
@@ -133,6 +141,16 @@ export const home: Record<Lang, Home> = {
           image: images.pharmatechPos,
           alt: "PharmaTech point of sale counter in English",
           href: "projects/pharmatech-pharmacy-management-pos",
+        },
+        {
+          category: "Restaurant SaaS",
+          metric: "3-step setup",
+          name: "Almeenu — QR Digital Menu & Restaurant Management",
+          description:
+            "A bilingual (Arabic/English) QR menu platform that takes restaurants from setup to shareable QR in three steps—complete with Telegram management, WhatsApp ordering, timed offers, and role-based staff controls.",
+          image: images.almeenu,
+          alt: "Almeenu QR digital menu shown across a printed QR card and phone screen in English",
+          href: "projects/almeenu-digital-qr-menu",
         },
       ],
       spotlights: [
@@ -213,6 +231,12 @@ export const home: Record<Lang, Home> = {
             badge: "مباشر",
             tone: "green",
           },
+          {
+            name: "المنيو (Almeenu) — منيو QR وإدارة المطاعم",
+            meta: "الضيافة · منيو QR رقمي وإدارة المطاعم",
+            badge: "مباشر",
+            tone: "green",
+          },
         ],
       },
     },
@@ -245,6 +269,16 @@ export const home: Record<Lang, Home> = {
           image: images.pharmatechPosAr,
           alt: "واجهة نقطة البيع في نظام فارماتك باللغة العربية",
           href: "projects/pharmatech-pharmacy-management-pos",
+        },
+        {
+          category: "SaaS للمطاعم",
+          metric: "إعداد في 3 خطوات",
+          name: "المنيو (Almeenu) — منيو QR رقمي وإدارة المطاعم",
+          description:
+            "منصة منيو QR ثنائية اللغة (عربي/إنجليزي) تنقل المطعم من الإعداد إلى رابط ورمز QR جاهز للمشاركة في 3 خطوات—مع إدارة عبر تيليجرام، وطلبات واتساب، وعروض مؤقتة، وصلاحيات لفريق العمل.",
+          image: images.almeenuAr,
+          alt: "منيو QR الرقمي من المنيو معروضاً على بطاقة QR مطبوعة وشاشة هاتف باللغة العربية",
+          href: "projects/almeenu-digital-qr-menu",
         },
       ],
       spotlights: [
