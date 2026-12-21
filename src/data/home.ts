@@ -66,8 +66,6 @@ type Home = {
 const images = {
   pharmatechPos: "/images/pharmatech-pos/cover-en.webp",
   pharmatechPosAr: "/images/pharmatech-pos/cover-ar.webp",
-  vaultpay: "/images/vaultpay.jpg",
-  fleetpulse: "/images/fleetpulse.jpg",
 };
 
 export const home: Record<Lang, Home> = {
@@ -102,18 +100,6 @@ export const home: Record<Lang, Home> = {
             badge: "Live",
             tone: "green",
           },
-          {
-            name: "VaultPay Merchant Ledger",
-            meta: "FinTech · Bank & POS Reconciliation",
-            badge: "$1.4B/yr",
-            tone: "lime",
-          },
-          {
-            name: "FleetPulse Dispatch App",
-            meta: "Logistics · iOS, Android & Web",
-            badge: "Live",
-            tone: "green",
-          },
         ],
       },
     },
@@ -136,7 +122,6 @@ export const home: Record<Lang, Home> = {
       tabs: [
         { label: "Featured Projects", icon: "apps" },
         { label: "Healthcare & Rx", icon: "prescriptions" },
-        { label: "FinTech & Ops", icon: "account_balance" },
       ],
       cards: [
         {
@@ -149,26 +134,6 @@ export const home: Record<Lang, Home> = {
           alt: "PharmaTech point of sale counter in English",
           href: "projects/pharmatech-pharmacy-management-pos",
         },
-        {
-          category: "FinTech",
-          metric: "$1.4B/yr",
-          name: "VaultPay Merchant Ledger",
-          description:
-            "Automated bank statement reconciliation, multi-branch payout tracking, and one-click Excel accounting exports.",
-          image: images.vaultpay,
-          alt: "VaultPay Merchant Ledger dashboard",
-          href: "projects",
-        },
-        {
-          category: "Mobile & Web",
-          metric: "18k drivers",
-          name: "FleetPulse Dispatch",
-          description:
-            "Cross-platform courier routing, offline proof-of-delivery capture, and live depot telemetry.",
-          image: images.fleetpulse,
-          alt: "FleetPulse Dispatch mobile and web app",
-          href: "projects",
-        },
       ],
       spotlights: [
         {
@@ -180,16 +145,6 @@ export const home: Record<Lang, Home> = {
           href: "projects/pharmatech-pharmacy-management-pos",
           image: images.pharmatechPos,
           alt: "PharmaTech point of sale counter in English",
-        },
-        {
-          eyebrow: "Flagship FinTech Project",
-          title: "VaultPay Merchant & Bank Reconciliation",
-          description:
-            "Processes $1.4B in annual merchant volume, matching branch POS receipts to bank statements in seconds and flagging duplicate transfers automatically.",
-          link: "Read full project breakdown",
-          href: "projects",
-          image: images.vaultpay,
-          alt: "VaultPay Merchant Ledger",
         },
       ],
       browseAll: "Browse all company projects",
@@ -258,18 +213,6 @@ export const home: Record<Lang, Home> = {
             badge: "مباشر",
             tone: "green",
           },
-          {
-            name: "VaultPay لدفاتر التجار",
-            meta: "تقنية مالية · مطابقة البنوك ونقاط البيع",
-            badge: "1.4 مليار دولار/سنة",
-            tone: "lime",
-          },
-          {
-            name: "FleetPulse لتوزيع الأسطول",
-            meta: "لوجستيات · iOS وAndroid والويب",
-            badge: "مباشر",
-            tone: "green",
-          },
         ],
       },
     },
@@ -291,7 +234,6 @@ export const home: Record<Lang, Home> = {
       tabs: [
         { label: "مشاريع مميّزة", icon: "apps" },
         { label: "الصحة والأدوية", icon: "prescriptions" },
-        { label: "التقنية المالية والعمليات", icon: "account_balance" },
       ],
       cards: [
         {
@@ -304,26 +246,6 @@ export const home: Record<Lang, Home> = {
           alt: "واجهة نقطة البيع في نظام فارماتك باللغة العربية",
           href: "projects/pharmatech-pharmacy-management-pos",
         },
-        {
-          category: "تقنية مالية",
-          metric: "1.4 مليار دولار/سنة",
-          name: "VaultPay لدفاتر التجار",
-          description:
-            "مطابقة آلية لكشوف البنوك، وتتبّع مدفوعات الفروع، وتصدير محاسبي إلى Excel بنقرة واحدة.",
-          image: images.vaultpay,
-          alt: "لوحة تحكم VaultPay لدفاتر التجار",
-          href: "projects",
-        },
-        {
-          category: "جوال وويب",
-          metric: "18 ألف سائق",
-          name: "FleetPulse للتوزيع",
-          description:
-            "توجيه مندوبين عبر المنصات، وإثبات تسليم دون اتصال، وبيانات أسطول حيّة.",
-          image: images.fleetpulse,
-          alt: "تطبيق FleetPulse للتوزيع على الجوال والويب",
-          href: "projects",
-        },
       ],
       spotlights: [
         {
@@ -335,16 +257,6 @@ export const home: Record<Lang, Home> = {
           href: "projects/pharmatech-pharmacy-management-pos",
           image: images.pharmatechPosAr,
           alt: "واجهة نقطة البيع في نظام فارماتك باللغة العربية",
-        },
-        {
-          eyebrow: "مشروع التقنية المالية الرائد",
-          title: "VaultPay لمطابقة التجار والبنوك",
-          description:
-            "يعالج 1.4 مليار دولار من حجم التجار سنويًا، ويطابق إيصالات نقاط البيع مع كشوف البنوك في ثوانٍ ويكشف التحويلات المكرّرة تلقائيًا.",
-          link: "اقرأ تفاصيل المشروع كاملة",
-          href: "projects",
-          image: images.vaultpay,
-          alt: "VaultPay لدفاتر التجار",
         },
       ],
       browseAll: "تصفّح جميع مشاريع الشركة",
