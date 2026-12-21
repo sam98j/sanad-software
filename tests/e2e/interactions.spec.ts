@@ -50,17 +50,18 @@ test.describe("project filters", () => {
   test("filters cards by category and restores all", async ({ page }) => {
     await page.goto("/en/projects/");
     const cards = page.locator("[data-category]");
-    const fintech = page.locator('[data-filter="fintech"]');
+    const healthcare = page.locator('[data-filter="healthcare"]');
+    const hospitality = page.locator('[data-filter="hospitality"]');
 
-    await expect(cards).toHaveCount(4);
-    await expect(page.locator("[data-category]:visible")).toHaveCount(4);
+    await expect(cards).toHaveCount(2);
+    await expect(page.locator("[data-category]:visible")).toHaveCount(2);
+    await expect(page.locator('[data-filter="fintech"], [data-filter="mobile"]')).toHaveCount(0);
 
-    await fintech.click();
-    await expect(fintech).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator('[data-category="fintech"]')).toBeVisible();
+    await healthcare.click();
+    await expect(healthcare).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('[data-category="healthcare"]')).toBeVisible();
     await expect(page.locator("[data-category]:visible")).toHaveCount(1);
 
-    const hospitality = page.locator('[data-filter="hospitality"]');
     await hospitality.click();
     await expect(hospitality).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator('[data-category="hospitality"]')).toBeVisible();
@@ -68,7 +69,22 @@ test.describe("project filters", () => {
 
     await page.locator('[data-filter="all"]').click();
     await expect(page.locator('[data-filter="all"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("[data-category]:visible")).toHaveCount(4);
+    await expect(page.locator("[data-category]:visible")).toHaveCount(2);
+  });
+
+  test("VaultPay and FleetPulse are removed from projects and home", async ({ page, request }) => {
+    for (const prefix of ["en", "ar"]) {
+      for (const path of [`/${prefix}/projects/`, `/${prefix}/`]) {
+        await page.goto(path);
+        await expect(page.locator('img[src*="vaultpay"], img[src*="fleetpulse"]')).toHaveCount(0);
+        await expect(page.getByText(/VaultPay|FleetPulse/)).toHaveCount(0);
+      }
+    }
+
+    for (const asset of ["/images/vaultpay.jpg", "/images/fleetpulse.jpg"]) {
+      const response = await request.get(asset);
+      expect(response.status(), asset).toBe(404);
+    }
   });
 
   test("PharmaTech uses localized cover art on projects and home", async ({ page }) => {

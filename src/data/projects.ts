@@ -1,7 +1,7 @@
 import type { Lang } from "./site";
 
 type CaseCard = {
-  filter: "healthcare" | "hospitality" | "fintech" | "mobile";
+  filter: "healthcare" | "hospitality";
   category: string;
   metric: string;
   name: string;
@@ -30,13 +30,11 @@ export const projects: Record<Lang, Projects> = {
       badge: "Company Projects",
       title: "Software products we've designed, built, and scaled",
       description:
-        "From healthcare and pharmacy operations to fintech ledgers and mobile logistics, explore the systems running in production today.",
+        "From pharmacy operations to hospitality QR menus, explore the systems we've designed, built, and scaled.",
       filters: [
         { key: "all", label: "All Projects" },
         { key: "healthcare", label: "Healthcare & SaaS" },
         { key: "hospitality", label: "Hospitality" },
-        { key: "fintech", label: "FinTech" },
-        { key: "mobile", label: "Mobile Apps" },
       ],
     },
     cards: [
@@ -70,34 +68,6 @@ export const projects: Record<Lang, Projects> = {
           { value: "0", label: "App installs for diners", tone: "green" },
         ],
       },
-      {
-        filter: "fintech",
-        category: "FinTech",
-        metric: "$1.4B/yr",
-        name: "VaultPay Merchant Ledger",
-        description:
-          "Automated bank statement reconciliation, multi-branch payout tracking, and one-click Excel exports.",
-        image: "/images/vaultpay.jpg",
-        alt: "VaultPay Merchant Ledger",
-        stats: [
-          { value: "3 min", label: "Daily close", tone: "blue" },
-          { value: "99.98%", label: "Uptime SLA", tone: "green" },
-        ],
-      },
-      {
-        filter: "mobile",
-        category: "Mobile Apps",
-        metric: "18k drivers",
-        name: "FleetPulse Dispatch",
-        description:
-          "Offline-first iOS and Android courier app with barcode capture, route batching, and live depot telemetry.",
-        image: "/images/fleetpulse.jpg",
-        alt: "FleetPulse Dispatch mobile app",
-        stats: [
-          { value: "2.4x", label: "Route speed", tone: "blue" },
-          { value: "4.9 ★", label: "App Store", tone: "green" },
-        ],
-      },
     ],
     quote: {
       text: "Sanad Software shipped our multi-location pharmacy platform in eight weeks and migrated six stores over a single weekend without a single dropped order.",
@@ -113,13 +83,11 @@ export const projects: Record<Lang, Projects> = {
       badge: "مشاريع الشركة",
       title: "منتجات برمجية صمّمناها وبنيناها ووسّعناها",
       description:
-        "من عمليات الرعاية الصحية والصيدليات إلى دفاتر التقنية المالية ولوجستيات الجوال، استكشف الأنظمة التي تعمل في الإنتاج اليوم.",
+        "من عمليات الرعاية الصحية والصيدليات إلى منيو QR للمطاعم والضيافة، استكشف الأنظمة التي صمّمناها وبنيناها ووسّعناها.",
       filters: [
         { key: "all", label: "كل المشاريع" },
         { key: "healthcare", label: "الصحة وSaaS" },
         { key: "hospitality", label: "الضيافة" },
-        { key: "fintech", label: "التقنية المالية" },
-        { key: "mobile", label: "تطبيقات الجوال" },
       ],
     },
     cards: [
@@ -151,34 +119,6 @@ export const projects: Record<Lang, Projects> = {
         stats: [
           { value: "3", label: "خطوات حتى النشر", tone: "blue" },
           { value: "0", label: "تحميل تطبيق للعميل", tone: "green" },
-        ],
-      },
-      {
-        filter: "fintech",
-        category: "تقنية مالية",
-        metric: "1.4 مليار دولار/سنة",
-        name: "VaultPay لدفاتر التجار",
-        description:
-          "مطابقة آلية لكشوف البنوك، وتتبّع مدفوعات الفروع، وتصدير إلى Excel بنقرة واحدة.",
-        image: "/images/vaultpay.jpg",
-        alt: "VaultPay لدفاتر التجار",
-        stats: [
-          { value: "3 دقائق", label: "إغلاق يومي", tone: "blue" },
-          { value: "99.98%", label: "اتفاقية التوفّر", tone: "green" },
-        ],
-      },
-      {
-        filter: "mobile",
-        category: "تطبيقات الجوال",
-        metric: "18 ألف سائق",
-        name: "FleetPulse للتوزيع",
-        description:
-          "تطبيق iOS وAndroid للمندوبين يعمل دون اتصال، مع مسح الباركود وتجميع المسارات وبيانات الأسطول الحيّة.",
-        image: "/images/fleetpulse.jpg",
-        alt: "تطبيق FleetPulse للتوزيع",
-        stats: [
-          { value: "2.4x", label: "سرعة المسارات", tone: "blue" },
-          { value: "4.9 ★", label: "متجر التطبيقات", tone: "green" },
         ],
       },
     ],
