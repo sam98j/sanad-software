@@ -19,6 +19,7 @@ export const routes = {
   pricing: 'pricing',
   projects: 'projects',
   'pharmatech-pos': 'projects/pharmatech-pharmacy-management-pos',
+  almeenu: 'projects/almeenu-digital-qr-menu',
 } as const;
 
 export type PageKey = keyof typeof routes;
@@ -138,6 +139,7 @@ export const meta: Record<
     pricing: { title: string; description: string };
     projects: { title: string; description: string };
     'pharmatech-pos': { title: string; description: string };
+    almeenu: { title: string; description: string };
   }
 > = {
   en: {
@@ -165,6 +167,11 @@ export const meta: Record<
       description:
         'How we engineered an offline-first, bilingual (Arabic/English) desktop POS, clinical inventory, and cash-control platform tailored for high-volume MENA pharmacies.',
     },
+    almeenu: {
+      title: 'Almeenu — Bilingual QR Digital Menu & Telegram Restaurant Management | Case Study',
+      description:
+        'How we built Almeenu, a bilingual QR digital menu platform that lets restaurants publish a branded menu in minutes, manage it from Telegram, and receive orders via WhatsApp.',
+    },
   },
   ar: {
     home: {
@@ -189,6 +196,11 @@ export const meta: Record<
       title: 'فارماتك (PharmaTech) — نظام نقاط البيع وإدارة الصيدليات دون اتصال بالإنترنت | دراسة حالة',
       description:
         'دراسة حالة لتطوير نظام مكتبي ثنائي اللغة (عربي/إنجليزي) يعمل دون إنترنت لإدارة نقاط البيع، المخزون الدوائي بالمادة الفعّالة، وتصفية الصندوق والورديات لصيدليات الشرق الأوسط.',
+    },
+    almeenu: {
+      title: 'المنيو (Almeenu) — منيو QR رقمي ثنائي اللغة وإدارة المطاعم عبر تيليجرام | دراسة حالة',
+      description:
+        'دراسة حالة لتطوير "المنيو"، منصة منيو QR رقمية ثنائية اللغة تمكّن المطاعم من نشر منيو بعلامتها التجارية خلال دقائق، وإدارته عبر تيليجرام، واستقبال الطلبات عبر واتساب.',
     },
   },
 };

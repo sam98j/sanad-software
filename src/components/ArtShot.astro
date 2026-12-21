@@ -1,0 +1,59 @@
+---
+interface Props {
+  /** Landscape base path without size/format suffix, e.g. `/images/almeenu/01-step-1-menu`. */
+  landscape: string;
+  /** Portrait base path without size/format suffix, e.g. `/images/almeenu/01-step-1-menu-mobile`. */
+  portrait: string;
+  alt: string;
+  landscapeWidths?: number[];
+  portraitWidths?: number[];
+  sizes?: string;
+  mobileSizes?: string;
+  priority?: boolean;
+  class?: string;
+}
+
+const {
+  landscape,
+  portrait,
+  alt,
+  landscapeWidths = [800, 1600],
+  portraitWidths = [540, 1080],
+  sizes = "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw",
+  mobileSizes = "100vw",
+  priority = false,
+  class: className,
+} = Astro.props;
+
+const srcset = (base: string, widths: number[], ext: string) =>
+  widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
+
+const landscapeFallback = `${landscape}-${landscapeWidths[landscapeWidths.length - 1]}.webp`;
+---
+
+<picture class:list={["block", className]}>
+  <source
+    media="(max-width: 767px)"
+    type="image/avif"
+    srcset={srcset(portrait, portraitWidths, "avif")}
+    sizes={mobileSizes}
+  />
+  <source
+    media="(max-width: 767px)"
+    type="image/webp"
+    srcset={srcset(portrait, portraitWidths, "webp")}
+    sizes={mobileSizes}
+  />
+  <source type="image/avif" srcset={srcset(landscape, landscapeWidths, "avif")} sizes={sizes} />
+  <source type="image/webp" srcset={srcset(landscape, landscapeWidths, "webp")} sizes={sizes} />
+  <img
+    src={landscapeFallback}
+    alt={alt}
+    width="1600"
+    height="1000"
+    loading={priority ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={priority ? "high" : undefined}
+    class="block w-full h-auto"
+  />
+</picture>

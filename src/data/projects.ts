@@ -1,7 +1,7 @@
 import type { Lang } from "./site";
 
 type CaseCard = {
-  filter: "healthcare" | "fintech" | "mobile";
+  filter: "healthcare" | "hospitality" | "fintech" | "mobile";
   category: string;
   metric: string;
   name: string;
@@ -34,6 +34,7 @@ export const projects: Record<Lang, Projects> = {
       filters: [
         { key: "all", label: "All Projects" },
         { key: "healthcare", label: "Healthcare & SaaS" },
+        { key: "hospitality", label: "Hospitality" },
         { key: "fintech", label: "FinTech" },
         { key: "mobile", label: "Mobile Apps" },
       ],
@@ -52,6 +53,21 @@ export const projects: Record<Lang, Projects> = {
         stats: [
           { value: "100%", label: "Offline operation", tone: "green" },
           { value: "2", label: "Native languages", tone: "blue" },
+        ],
+      },
+      {
+        filter: "hospitality",
+        category: "Restaurant SaaS",
+        metric: "3-step setup",
+        name: "Almeenu — QR Digital Menu & Restaurant Management",
+        description:
+          "A bilingual (Arabic/English) QR menu platform that takes restaurants from setup to shareable QR in three steps—complete with Telegram management, WhatsApp ordering, timed offers, and role-based staff controls.",
+        image: "/images/almeenu/cover-en.webp",
+        alt: "Almeenu QR digital menu shown across a printed QR card and phone screen in English",
+        href: "almeenu-digital-qr-menu",
+        stats: [
+          { value: "3", label: "Steps to go live", tone: "blue" },
+          { value: "0", label: "App installs for diners", tone: "green" },
         ],
       },
       {
@@ -101,6 +117,7 @@ export const projects: Record<Lang, Projects> = {
       filters: [
         { key: "all", label: "كل المشاريع" },
         { key: "healthcare", label: "الصحة وSaaS" },
+        { key: "hospitality", label: "الضيافة" },
         { key: "fintech", label: "التقنية المالية" },
         { key: "mobile", label: "تطبيقات الجوال" },
       ],
@@ -119,6 +136,21 @@ export const projects: Record<Lang, Projects> = {
         stats: [
           { value: "100%", label: "عمل دون إنترنت", tone: "green" },
           { value: "2", label: "لغتان أصليتان", tone: "blue" },
+        ],
+      },
+      {
+        filter: "hospitality",
+        category: "SaaS للمطاعم",
+        metric: "إعداد في 3 خطوات",
+        name: "المنيو (Almeenu) — منيو QR رقمي وإدارة المطاعم",
+        description:
+          "منصة منيو QR ثنائية اللغة (عربي/إنجليزي) تنقل المطعم من الإعداد إلى رابط ورمز QR جاهز للمشاركة في 3 خطوات—مع إدارة عبر تيليجرام، وطلبات واتساب، وعروض مؤقتة، وصلاحيات لفريق العمل.",
+        image: "/images/almeenu/cover-ar.webp",
+        alt: "منيو QR الرقمي من المنيو معروضاً على بطاقة QR مطبوعة وشاشة هاتف باللغة العربية",
+        href: "almeenu-digital-qr-menu",
+        stats: [
+          { value: "3", label: "خطوات حتى النشر", tone: "blue" },
+          { value: "0", label: "تحميل تطبيق للعميل", tone: "green" },
         ],
       },
       {

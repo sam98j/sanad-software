@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { almeenu } from "../../src/data/almeenu";
 import { home } from "../../src/data/home";
 import { pricing } from "../../src/data/pricing";
 import { projects } from "../../src/data/projects";
@@ -44,6 +45,7 @@ const collections = {
   pricing,
   projects,
   pharmatechPos,
+  almeenu,
 } as const;
 
 describe.each(Object.entries(collections))("%s content", (name, records) => {

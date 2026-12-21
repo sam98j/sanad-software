@@ -15,6 +15,7 @@ const pages = [
   "pricing",
   "projects",
   "projects/pharmatech-pharmacy-management-pos",
+  "projects/almeenu-digital-qr-menu",
 ] as const;
 
 test("root redirects to the English home page", async ({ page }) => {
@@ -116,6 +117,57 @@ test("PharmaTech POS case study follows the active locale and toggles EN/AR prev
   await expect(page.locator("#hero-pos-panel-en")).toBeHidden();
   await page.locator("#hero-pos-tab-en").click();
   await expect(page.locator("#hero-pos-panel-en")).toBeVisible();
+});
+
+test("Almeenu case study follows the active locale and serves responsive artwork", async ({
+  page,
+}) => {
+  await page.goto("/en/projects/almeenu-digital-qr-menu/");
+
+  await expect(
+    page.getByRole("heading", { name: "From Paper Menu to Shareable QR in Three Simple Steps" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Four product pillars" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "From menu setup to shareable QR" })).toBeVisible();
+  await expect(page.getByText("My List (Smart Cart)").first()).toBeVisible();
+
+  // The hero strip shows the three setup steps, each with optimized landscape
+  // art on desktop and a portrait mobile source available.
+  const stepOne = page.locator('img[alt^="Step 1 admin form"]');
+  await expect(stepOne).toBeVisible();
+  await expect
+    .poll(() => stepOne.evaluate((img: HTMLImageElement) => img.currentSrc))
+    .toMatch(/\/images\/almeenu\/01-step-1-menu-(800|1600)\.(avif|webp)$/);
+  expect(await stepOne.evaluate((img: HTMLImageElement) => img.naturalWidth > 0)).toBe(true);
+  expect(await stepOne.evaluate((img: HTMLImageElement) => img.closest("picture")?.querySelectorAll("source").length)).toBeGreaterThanOrEqual(4);
+
+  // Switch languages and stay on the same case study.
+  await page.getByRole("link", { name: "Language: العربية" }).click();
+  await page.waitForURL("**/ar/projects/almeenu-digital-qr-menu/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(
+    page.getByRole("heading", { name: "من المنيو الورقي إلى QR جاهز للمشاركة في 3 خطوات" }),
+  ).toBeVisible();
+});
+
+test("Almeenu serves portrait mockups on mobile viewports", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en/projects/almeenu-digital-qr-menu/");
+
+  const stepOne = page.locator('img[alt^="Step 1 admin form"]');
+  await expect(stepOne).toBeVisible();
+  await expect
+    .poll(() => stepOne.evaluate((img: HTMLImageElement) => img.currentSrc))
+    .toMatch(/\/images\/almeenu\/01-step-1-menu-mobile-(540|1080)\.(avif|webp)$/);
+
+  const cartImage = page.locator('img[alt^="My List cart"]');
+  await cartImage.scrollIntoViewIfNeeded();
+  await expect(cartImage).toBeVisible();
+  await expect
+    .poll(() => cartImage.evaluate((img: HTMLImageElement) => img.currentSrc))
+    .toMatch(/\/images\/almeenu\/06-svc-mylist-mobile-(540|1080)\.(avif|webp)$/);
 });
 
 test("unknown routes serve the 404 page", async ({ page }) => {

@@ -59,7 +59,7 @@ export function getStaticPaths() {
     <!-- Project cards -->
     <section class="pb-section md:pb-section-lg bg-light-surface">
       <div
-        class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"
+        class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch"
       >
         {
           c.cards.map((card) => (
@@ -74,7 +74,7 @@ export function getStaticPaths() {
                   width="512"
                   height="382"
                   loading="lazy"
-                  class="w-full h-48 object-cover rounded-lg"
+                  class="w-full aspect-[4/3] object-cover rounded-lg"
                 />
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
@@ -106,8 +106,8 @@ export function getStaticPaths() {
                   </div>
                 ))}
               </div>
-              {card.href && <a href={path(lang, `projects/${card.href}`)} class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary" aria-label={`${lang === "ar" ? "استكشف" : "Explore"} ${card.name}`}>
-                {lang === "ar" ? "استكشف المشروع" : "Explore the project"}
+              {card.href && <a href={path(lang, `projects/${card.href}`)} class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary" aria-label={`${lang === "ar" ? "عرض دراسة الحالة" : "View case study"}: ${card.name}`}>
+                {lang === "ar" ? "عرض دراسة الحالة" : "View case study"}
                 <span class="material-symbols-outlined rtl-flip" aria-hidden="true">arrow_forward</span>
               </a>}
             </article>

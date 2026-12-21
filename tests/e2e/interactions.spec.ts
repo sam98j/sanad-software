@@ -52,17 +52,23 @@ test.describe("project filters", () => {
     const cards = page.locator("[data-category]");
     const fintech = page.locator('[data-filter="fintech"]');
 
-    await expect(cards).toHaveCount(3);
-    await expect(page.locator("[data-category]:visible")).toHaveCount(3);
+    await expect(cards).toHaveCount(4);
+    await expect(page.locator("[data-category]:visible")).toHaveCount(4);
 
     await fintech.click();
     await expect(fintech).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator('[data-category="fintech"]')).toBeVisible();
     await expect(page.locator("[data-category]:visible")).toHaveCount(1);
 
+    const hospitality = page.locator('[data-filter="hospitality"]');
+    await hospitality.click();
+    await expect(hospitality).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('[data-category="hospitality"]')).toBeVisible();
+    await expect(page.locator("[data-category]:visible")).toHaveCount(1);
+
     await page.locator('[data-filter="all"]').click();
     await expect(page.locator('[data-filter="all"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("[data-category]:visible")).toHaveCount(3);
+    await expect(page.locator("[data-category]:visible")).toHaveCount(4);
   });
 
   test("PharmaTech uses localized cover art on projects and home", async ({ page }) => {
@@ -75,6 +81,22 @@ test.describe("project filters", () => {
       await expect(page.locator(cover)).toHaveCount(1);
       await page.goto(`/${locale.prefix}/`);
       await expect(page.locator(cover)).toHaveCount(2);
+    }
+  });
+
+  test("Almeenu uses localized cover art and links to its case study on projects", async ({
+    page,
+  }) => {
+    for (const locale of [
+      { prefix: "en", cover: "cover-en.webp" },
+      { prefix: "ar", cover: "cover-ar.webp" },
+    ]) {
+      const cover = `img[src="/images/almeenu/${locale.cover}"]`;
+      await page.goto(`/${locale.prefix}/projects/`);
+      await expect(page.locator(cover)).toHaveCount(1);
+      await expect(
+        page.locator(`a[href="/${locale.prefix}/projects/almeenu-digital-qr-menu/"]`),
+      ).toHaveCount(2);
     }
   });
 });
