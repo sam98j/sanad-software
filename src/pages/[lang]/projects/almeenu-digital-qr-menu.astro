@@ -199,10 +199,11 @@ export function getStaticPaths() {
             <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-md text-start">
               <div class="flex items-center gap-gutter-sm">
                 <span
-                  class="w-10 h-10 rounded-full bg-light-tertiary-container text-light-on-tertiary-container grid place-items-center material-symbols-outlined"
-                  aria-hidden="true"
+                  class="w-10 h-10 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center"
                 >
-                  {pillar.icon}
+                  <span class="material-symbols-outlined" aria-hidden="true">
+                    {pillar.icon}
+                  </span>
                 </span>
                 <span class="font-mono text-mono-md text-success tabular-nums">{pillar.step}</span>
               </div>
@@ -396,10 +397,11 @@ export function getStaticPaths() {
           c.impact.items.map((item) => (
             <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-sm text-start">
               <span
-                class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container grid place-items-center material-symbols-outlined"
-                aria-hidden="true"
+                class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center"
               >
-                {item.icon}
+                <span class="material-symbols-outlined" aria-hidden="true">
+                  {item.icon}
+                </span>
               </span>
               <h3 class="font-headline text-title-lg text-light-on-surface">{item.title}</h3>
               <p class="font-body text-body-sm text-light-on-surface-variant">{item.body}</p>
@@ -441,10 +443,11 @@ export function getStaticPaths() {
           c.highlights.items.map((item) => (
             <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md md:p-gutter-lg shadow-sm flex gap-gutter-md text-start">
               <span
-                class="w-10 h-10 shrink-0 rounded-full bg-light-tertiary-container text-light-on-tertiary-container grid place-items-center material-symbols-outlined"
-                aria-hidden="true"
+                class="w-10 h-10 shrink-0 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center"
               >
-                {item.icon}
+                <span class="material-symbols-outlined" aria-hidden="true">
+                  {item.icon}
+                </span>
               </span>
               <div>
                 <h3 class="font-headline text-title-lg text-light-on-surface">{item.title}</h3>
