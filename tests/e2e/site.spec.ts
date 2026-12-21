@@ -9,7 +9,14 @@ const locales = [
   { lang: "ar", dir: "rtl", prefix: "/ar" },
 ] as const;
 
-const pages = ["", "services", "pricing", "projects", "projects/pharmatech"] as const;
+const pages = [
+  "",
+  "services",
+  "pricing",
+  "projects",
+  "projects/pharmatech",
+  "projects/pharmatech-pharmacy-management-pos",
+] as const;
 
 test("root redirects to the English home page", async ({ page }) => {
   await page.goto("/");
@@ -73,6 +80,59 @@ test("Pharmatech showcase keeps the localized route and renders the product mock
   await expect(page.locator("h1")).toHaveText("إدارة يوم الصيدلية برؤية أوضح.");
   await expect(page.getByLabel("شاشة حالة المخزون في Pharmatech")).toBeVisible();
   await expect(page.getByRole("heading", { name: "الشاشات التي تحمل يوم العمل." })).toBeVisible();
+});
+
+test("PharmaTech POS case study follows the active locale and toggles EN/AR previews", async ({
+  page,
+}) => {
+  await page.goto("/en/projects/pharmatech-pharmacy-management-pos/");
+
+  await expect(
+    page.getByRole("heading", { name: "Built for Zero-Downtime Pharmacy Counters" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Four operational pillars" }),
+  ).toBeVisible();
+
+  // English locale opens on the English POS screenshot; the AR preview is hidden.
+  const heroEn = page.locator("#hero-pos-panel-en");
+  const heroAr = page.locator("#hero-pos-panel-ar");
+  await expect(heroEn).toBeVisible();
+  await expect(heroAr).toBeHidden();
+  await expect(page.locator("#hero-pos-tab-en")).toHaveAttribute("aria-selected", "true");
+
+  // Toggle the hero preview to Arabic without leaving the English page.
+  await page.locator("#hero-pos-tab-ar").click();
+  await expect(heroAr).toBeVisible();
+  await expect(heroEn).toBeHidden();
+  await expect(page.locator("#hero-pos-tab-ar")).toHaveAttribute("aria-selected", "true");
+  await expect(heroAr.locator("img")).toHaveAttribute("alt", /Arabic RTL/);
+
+  // Every paired screen (hero POS, inventory, shift) offers the same toggle.
+  await expect(page.locator('[role="tablist"]')).toHaveCount(3);
+
+  // Optimized formats are served and decode at the expected size.
+  const heroImage = page.locator("#hero-pos-panel-en img");
+  await expect
+    .poll(() => heroImage.evaluate((img: HTMLImageElement) => img.currentSrc))
+    .toMatch(/\/images\/pharmatech-pos\/01-pos-counter-en-1440\.(avif|webp)$/);
+  expect(await heroImage.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(
+    true,
+  );
+
+  // The language switcher stays on the same case study.
+  await page.getByRole("link", { name: "Language: العربية" }).click();
+  await page.waitForURL("**/ar/projects/pharmatech-pharmacy-management-pos/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(
+    page.getByRole("heading", { name: "نظام صيدليات مُصمّم للعمل بلا توقف عند نقطة البيع" }),
+  ).toBeVisible();
+
+  // Arabic locale opens on the Arabic screenshot first.
+  await expect(page.locator("#hero-pos-panel-ar")).toBeVisible();
+  await expect(page.locator("#hero-pos-panel-en")).toBeHidden();
+  await page.locator("#hero-pos-tab-en").click();
+  await expect(page.locator("#hero-pos-panel-en")).toBeVisible();
 });
 
 test("unknown routes serve the 404 page", async ({ page }) => {
