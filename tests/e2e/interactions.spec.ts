@@ -115,6 +115,29 @@ test.describe("project filters", () => {
       ).toHaveCount(2);
     }
   });
+
+  test("Almeenu appears in the home Featured Projects tab with localized cover art", async ({
+    page,
+  }) => {
+    for (const locale of [
+      { prefix: "en", cover: "cover-en.webp", name: /Almeenu — QR Digital Menu/ },
+      { prefix: "ar", cover: "cover-ar.webp", name: /المنيو \(Almeenu\)/ },
+    ]) {
+      await page.goto(`/${locale.prefix}/`);
+      await expect(
+        page.getByRole("tab", { name: locale.prefix === "ar" ? "مشاريع مميّزة" : "Featured Projects" }),
+      ).toHaveAttribute("aria-selected", "true");
+      await expect(page.locator(`#home-panel-0 img[src="/images/almeenu/${locale.cover}"]`)).toHaveCount(
+        1,
+      );
+      await expect(page.locator("#home-panel-0").getByRole("heading", { name: locale.name })).toBeVisible();
+      await expect(
+        page.locator(
+          `#home-panel-0 a[href="/${locale.prefix}/projects/almeenu-digital-qr-menu/"]`,
+        ),
+      ).toHaveCount(1);
+    }
+  });
 });
 
 test.describe("pricing", () => {
