@@ -45,4 +45,11 @@ describe("PharmaTech POS case study", () => {
       }
     }
   });
+
+  it("ships localized cover art for project cards", () => {
+    for (const file of ["cover-en.webp", "cover-ar.webp"]) {
+      const path = `../../public/images/pharmatech-pos/${file}`;
+      expect(existsSync(new URL(path, import.meta.url)), path).toBe(true);
+    }
+  });
 });

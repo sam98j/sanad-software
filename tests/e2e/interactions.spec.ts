@@ -64,6 +64,19 @@ test.describe("project filters", () => {
     await expect(page.locator('[data-filter="all"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("[data-category]:visible")).toHaveCount(3);
   });
+
+  test("PharmaTech uses localized cover art on projects and home", async ({ page }) => {
+    for (const locale of [
+      { prefix: "en", cover: "cover-en.webp" },
+      { prefix: "ar", cover: "cover-ar.webp" },
+    ]) {
+      const cover = `img[src="/images/pharmatech-pos/${locale.cover}"]`;
+      await page.goto(`/${locale.prefix}/projects/`);
+      await expect(page.locator(cover)).toHaveCount(1);
+      await page.goto(`/${locale.prefix}/`);
+      await expect(page.locator(cover)).toHaveCount(2);
+    }
+  });
 });
 
 test.describe("pricing", () => {

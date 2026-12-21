@@ -46,7 +46,7 @@ export const projects: Record<Lang, Projects> = {
         name: "PharmaTech — Pharmacy POS & Clinical Inventory System",
         description:
           "An offline-first, bilingual (Arabic/English) desktop platform built for zero-downtime pharmacy counters—combining barcode POS, active-ingredient cataloging, supervisor PIN overrides, and shift cash reconciliation.",
-        image: "/images/pharmatech-pos/01-pos-counter-en-1440.webp",
+        image: "/images/pharmatech-pos/cover-en.webp",
         alt: "PharmaTech point of sale counter in English",
         href: "pharmatech-pharmacy-management-pos",
         stats: [
@@ -113,7 +113,7 @@ export const projects: Record<Lang, Projects> = {
         name: "فارماتك (PharmaTech) — نظام إدارة الصيدليات ونقاط البيع",
         description:
           "نظام مكتبي ثنائي اللغة (عربي/إنجليزي) يعمل بكفاءة تامة دون إنترنت؛ يجمع بين سرعة البيع بالباركود، وإدارة الأدوية بالمادة الفعّالة، وموافقات المشرفين الفورية، وتصفية الصندوق بدقة في كل وردية.",
-        image: "/images/pharmatech-pos/02-pos-counter-ar-1440.webp",
+        image: "/images/pharmatech-pos/cover-ar.webp",
         alt: "واجهة نقطة البيع في نظام فارماتك باللغة العربية",
         href: "pharmatech-pharmacy-management-pos",
         stats: [
