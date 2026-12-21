@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { home } from "../../src/data/home";
 import { pricing } from "../../src/data/pricing";
 import { projects } from "../../src/data/projects";
-import { pharmatech } from "../../src/data/pharmatech";
 import { pharmatechPos } from "../../src/data/pharmatechPos";
 import { services } from "../../src/data/services";
 import { brand, footer, meta, nav } from "../../src/data/site";
@@ -44,7 +43,6 @@ const collections = {
   services,
   pricing,
   projects,
-  pharmatech,
   pharmatechPos,
 } as const;
 

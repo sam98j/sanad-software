@@ -52,8 +52,8 @@ test.describe("project filters", () => {
     const cards = page.locator("[data-category]");
     const fintech = page.locator('[data-filter="fintech"]');
 
-    await expect(cards).toHaveCount(4);
-    await expect(page.locator("[data-category]:visible")).toHaveCount(4);
+    await expect(cards).toHaveCount(3);
+    await expect(page.locator("[data-category]:visible")).toHaveCount(3);
 
     await fintech.click();
     await expect(fintech).toHaveAttribute("aria-pressed", "true");
@@ -62,7 +62,7 @@ test.describe("project filters", () => {
 
     await page.locator('[data-filter="all"]').click();
     await expect(page.locator('[data-filter="all"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("[data-category]:visible")).toHaveCount(4);
+    await expect(page.locator("[data-category]:visible")).toHaveCount(3);
   });
 });
 
