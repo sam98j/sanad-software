@@ -64,8 +64,8 @@ type Home = {
 };
 
 const images = {
-  pharmatechPos: "/images/pharmatech-pos/01-pos-counter-en-1440.webp",
-  pharmatechPosAr: "/images/pharmatech-pos/02-pos-counter-ar-1440.webp",
+  pharmatechPos: "/images/pharmatech-pos/cover-en.webp",
+  pharmatechPosAr: "/images/pharmatech-pos/cover-ar.webp",
   vaultpay: "/images/vaultpay.jpg",
   fleetpulse: "/images/fleetpulse.jpg",
 };
