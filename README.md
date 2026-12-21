@@ -32,6 +32,7 @@ the site and serves it on port 4322, so it can run next to a dev server.
 | `/en/pricing/`, `/ar/pricing/` | Pricing |
 | `/en/projects/`, `/ar/projects/` | Projects |
 | `/en/projects/pharmatech-pharmacy-management-pos/`, `/ar/projects/pharmatech-pharmacy-management-pos/` | PharmaTech POS case study |
+| `/en/projects/almeenu-digital-qr-menu/`, `/ar/projects/almeenu-digital-qr-menu/` | Almeenu QR menu case study |
 | `/` | Redirects to `/en/` |
 | `/404.html` | Not found |
 
@@ -47,6 +48,7 @@ src/data/services.ts  service tabs and delivery steps
 src/data/pricing.ts   tiers, prices, comparison table
 src/data/projects.ts  case-study cards, quote, CTA
 src/data/pharmatechPos.ts  PharmaTech POS case study copy and screen manifest
+src/data/almeenu.ts        Almeenu QR menu case study copy and responsive screen manifest
 ```
 
 Add or change a string in both `en` and `ar`; the pages pick it up automatically.

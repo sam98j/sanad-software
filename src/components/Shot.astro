@@ -1,8 +1,12 @@
 ---
 interface Props {
-  /** Base path without the size/format suffix, e.g. `/images/pharmatech-pos/01-pos-counter-en`. */
+  /** Base path without the size/format suffix, e.g. `/images/almeenu/01-step-1-menu`. */
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
+  /** Generated widths available as `${src}-${width}.{avif,webp}`. */
+  widths?: number[];
   sizes?: string;
   priority?: boolean;
   class?: string;
@@ -11,23 +15,27 @@ interface Props {
 const {
   src,
   alt,
+  width = 1440,
+  height = 960,
+  widths = [1440, 2880],
   sizes = "(min-width: 1024px) 55vw, 100vw",
   priority = false,
   class: className,
 } = Astro.props;
 
-const avif = `${src}-1440.avif 1440w, ${src}-2880.avif 2880w`;
-const webp = `${src}-1440.webp 1440w, ${src}-2880.webp 2880w`;
+const avif = widths.map((w) => `${src}-${w}.avif ${w}w`).join(", ");
+const webp = widths.map((w) => `${src}-${w}.webp ${w}w`).join(", ");
+const fallback = `${widths[widths.length - 1]}`;
 ---
 
 <picture class:list={["block", className]}>
   <source type="image/avif" srcset={avif} sizes={sizes} />
   <source type="image/webp" srcset={webp} sizes={sizes} />
   <img
-    src={`${src}-1440.webp`}
+    src={`${src}-${fallback}.webp`}
     alt={alt}
-    width="1440"
-    height="960"
+    width={width}
+    height={height}
     loading={priority ? "eager" : "lazy"}
     decoding="async"
     fetchpriority={priority ? "high" : undefined}

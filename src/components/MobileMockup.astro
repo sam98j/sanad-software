@@ -1,0 +1,61 @@
+---
+import Shot from "./Shot.astro";
+
+interface Props {
+  /** Portrait base path without size/format suffix, e.g. `/images/almeenu/06-svc-mylist-mobile`. */
+  src: string;
+  alt: string;
+  tag: string;
+  title: string;
+  description: string;
+  mockupLabel: string;
+  sizes?: string;
+  priority?: boolean;
+}
+
+const {
+  src,
+  alt,
+  tag,
+  title,
+  description,
+  mockupLabel,
+  sizes = "(min-width: 768px) 30vw, 100vw",
+  priority = false,
+} = Astro.props;
+---
+
+<figure
+  class="h-full rounded-xl border border-light-outline-variant bg-light-surface-container-lowest shadow-sm overflow-hidden flex flex-col text-start"
+>
+  <div
+    class="flex items-center justify-between gap-gutter-sm px-4 py-2.5 border-b border-light-outline-variant bg-light-surface-container-low"
+  >
+    <p class="font-label text-label-sm text-light-on-surface-variant">{tag}</p>
+    <span
+      class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-0.5 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap"
+    >
+      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">smartphone</span>
+      {mockupLabel}
+    </span>
+  </div>
+
+  <div class="bg-light-surface-container-low/60 p-3 md:p-4">
+    <div class="overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest">
+      <Shot
+        src={src}
+        alt={alt}
+        width={1080}
+        height={1350}
+        widths={[540, 1080]}
+        sizes={sizes}
+        priority={priority}
+      />
+    </div>
+  </div>
+
+  <figcaption class="mt-auto p-gutter-md border-t border-light-outline-variant flex flex-col gap-1">
+    <h3 class="font-headline text-title-lg text-light-on-surface">{title}</h3>
+    <p class="font-body text-body-sm text-light-on-surface-variant">{description}</p>
+  </figcaption>
+</figure>
