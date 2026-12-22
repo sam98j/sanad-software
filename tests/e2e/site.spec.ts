@@ -45,6 +45,7 @@ for (const locale of locales) {
       );
       await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
       await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveCount(1);
+      await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#ffffff");
 
       expect(pageErrors).toEqual([]);
     });
