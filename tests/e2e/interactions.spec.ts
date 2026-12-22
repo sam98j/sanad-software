@@ -6,6 +6,31 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
 });
 
+test.describe("header actions", () => {
+  test("start project, language and theme controls share the same height", async ({ page }) => {
+    for (const prefix of ["en", "ar"]) {
+      await page.goto(`/${prefix}/`);
+      const header = page.locator("header");
+      const controls = [
+        header.getByRole("link", {
+          name: prefix === "en" ? "Start a project" : "ابدأ مشروعك",
+        }),
+        header.getByRole("link", {
+          name: prefix === "en" ? "Language: العربية" : "اللغة: English",
+        }),
+        header.locator("[data-theme-toggle]"),
+      ];
+
+      const heights: number[] = [];
+      for (const control of controls) {
+        await expect(control).toBeVisible();
+        heights.push(Math.round((await control.boundingBox())?.height ?? 0));
+      }
+      expect(heights, prefix).toEqual([40, 40, 40]);
+    }
+  });
+});
+
 test.describe("mobile navigation", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
