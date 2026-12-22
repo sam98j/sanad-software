@@ -86,7 +86,7 @@ const items = [
 
       <a
         href={path(lang, "pricing")}
-        class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-[120ms] hover:bg-light-tertiary"
+        class="hidden sm:inline-flex items-center justify-center h-10 px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-[120ms] hover:bg-light-tertiary"
       >
         {t.startProject}
       </a>
@@ -96,7 +96,7 @@ const items = [
         hreflang={swap}
         lang={swap}
         aria-label={`${t.language}: ${swap === "ar" ? "العربية" : "English"}`}
-        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-variant transition-colors duration-[120ms]"
+        class="inline-flex items-center gap-1.5 h-10 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-variant transition-colors duration-[120ms]"
       >
         <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
         <span>{swap === "ar" ? "العربية" : "EN"}</span>
