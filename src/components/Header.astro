@@ -103,6 +103,20 @@ const items = [
       </a>
 
       <button
+        id="theme-toggle"
+        type="button"
+        aria-label={t.switchToDark}
+        aria-pressed="false"
+        data-theme-toggle
+        data-label-dark={t.switchToDark}
+        data-label-light={t.switchToLight}
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-primary hover:bg-light-surface-variant transition-colors duration-[120ms]"
+      >
+        <span class="material-symbols-outlined text-[18px] dark:hidden" aria-hidden="true">dark_mode</span>
+        <span class="material-symbols-outlined text-[18px] hidden dark:inline-block" aria-hidden="true">light_mode</span>
+      </button>
+
+      <button
         id="mobile-menu-toggle"
         type="button"
         aria-label={t.menu}

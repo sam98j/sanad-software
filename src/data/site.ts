@@ -46,6 +46,9 @@ type NavCopy = {
   startProject: string;
   viewProjects: string;
   language: string;
+  theme: string;
+  switchToDark: string;
+  switchToLight: string;
   menu: string;
   close: string;
 };
@@ -59,6 +62,9 @@ export const nav: Record<Lang, NavCopy> = {
     startProject: 'Start a project',
     viewProjects: 'View projects',
     language: 'Language',
+    theme: 'Theme',
+    switchToDark: 'Switch to dark theme',
+    switchToLight: 'Switch to light theme',
     menu: 'Open navigation menu',
     close: 'Close navigation menu',
   },
@@ -70,6 +76,9 @@ export const nav: Record<Lang, NavCopy> = {
     startProject: 'ابدأ مشروعك',
     viewProjects: 'عرض المشاريع',
     language: 'اللغة',
+    theme: 'المظهر',
+    switchToDark: 'التبديل إلى الوضع الداكن',
+    switchToLight: 'التبديل إلى الوضع الفاتح',
     menu: 'افتح قائمة التنقل',
     close: 'أغلق قائمة التنقل',
   },
