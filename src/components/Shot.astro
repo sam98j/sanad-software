@@ -9,6 +9,7 @@ interface Props {
   widths?: number[];
   sizes?: string;
   priority?: boolean;
+  expandable?: boolean;
   class?: string;
 }
 
@@ -20,25 +21,65 @@ const {
   widths = [1440, 2880],
   sizes = "(min-width: 1024px) 55vw, 100vw",
   priority = false,
+  expandable = true,
   class: className,
 } = Astro.props;
 
+const lang = Astro.params.lang === "ar" ? "ar" : "en";
+const expandLabel = lang === "ar" ? `تكبير الصورة: ${alt}` : `Expand screenshot: ${alt}`;
 const avif = widths.map((w) => `${src}-${w}.avif ${w}w`).join(", ");
 const webp = widths.map((w) => `${src}-${w}.webp ${w}w`).join(", ");
 const fallback = `${widths[widths.length - 1]}`;
+const fullSrc = `${src}-${fallback}.webp`;
 ---
 
-<picture class:list={["block", className]}>
-  <source type="image/avif" srcset={avif} sizes={sizes} />
-  <source type="image/webp" srcset={webp} sizes={sizes} />
-  <img
-    src={`${src}-${fallback}.webp`}
-    alt={alt}
-    width={width}
-    height={height}
-    loading={priority ? "eager" : "lazy"}
-    decoding="async"
-    fetchpriority={priority ? "high" : undefined}
-    class="block w-full h-auto"
-  />
-</picture>
+{
+  expandable ? (
+    <button
+      type="button"
+      data-expand-shot
+      data-full-src={fullSrc}
+      aria-label={expandLabel}
+      class:list={[
+        "group relative block w-full text-start cursor-zoom-in focus-visible:outline-2 focus-visible:outline-light-primary focus-visible:-outline-offset-2",
+        className,
+      ]}
+    >
+      <picture class="block">
+        <source type="image/avif" srcset={avif} sizes={sizes} />
+        <source type="image/webp" srcset={webp} sizes={sizes} />
+        <img
+          src={fullSrc}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          fetchpriority={priority ? "high" : undefined}
+          class="block w-full h-auto"
+        />
+      </picture>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-3 end-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface border border-light-outline-variant shadow-sm opacity-80 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-[120ms]"
+      >
+        <span class="material-symbols-outlined text-[18px]">open_in_full</span>
+      </span>
+    </button>
+  ) : (
+    <picture class:list={["block", className]}>
+      <source type="image/avif" srcset={avif} sizes={sizes} />
+      <source type="image/webp" srcset={webp} sizes={sizes} />
+      <img
+        src={fullSrc}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        fetchpriority={priority ? "high" : undefined}
+        class="block w-full h-auto"
+      />
+    </picture>
+  )
+}

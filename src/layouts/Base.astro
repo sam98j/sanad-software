@@ -62,6 +62,19 @@ const fontStack =
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
       rel="stylesheet"
     />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = stored === "dark" || (stored !== "light" && prefersDark);
+          document.documentElement.classList.toggle("dark", isDark);
+          document.documentElement.dataset.theme = isDark ? "dark" : "light";
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", isDark ? "#0f1012" : "#ffffff");
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <a
@@ -78,6 +91,36 @@ const fontStack =
       </main>
       <Footer lang={lang} />
     </div>
+
+    <dialog
+      id="screenshot-lightbox"
+      aria-labelledby="lightbox-caption"
+      class="m-auto max-w-6xl w-[calc(100vw-2rem)] max-h-[92vh] p-0 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface shadow-sm backdrop:bg-black/80"
+    >
+      <div class="flex flex-col max-h-[92vh]">
+        <div
+          class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 border-b border-light-outline-variant bg-light-surface-container-low"
+        >
+          <p id="lightbox-caption" class="font-label text-label-sm text-light-on-surface-variant truncate"></p>
+          <button
+            id="lightbox-close"
+            type="button"
+            aria-label={lang === "ar" ? "إغلاق المعاينة" : "Close preview"}
+            class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:text-light-primary hover:bg-light-surface-variant transition-colors duration-[120ms] shrink-0"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-3 md:p-4 overflow-auto flex items-center justify-center bg-light-surface-container-low/40">
+          <img
+            id="lightbox-img"
+            src=""
+            alt=""
+            class="max-w-full max-h-[78vh] w-auto h-auto rounded-lg object-contain"
+          />
+        </div>
+      </div>
+    </dialog>
 
     <script>
       // Mobile navigation
@@ -162,6 +205,88 @@ const fontStack =
           });
         });
       });
+      // Theme switcher: [data-theme-toggle] + html.dark + localStorage("theme")
+      const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+      const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      const applyTheme = (isDark: boolean, persist: boolean) => {
+        document.documentElement.classList.toggle("dark", isDark);
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute("content", isDark ? "#0f1012" : "#ffffff");
+        }
+        if (themeToggle) {
+          themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+          const nextLabel = isDark
+            ? themeToggle.dataset.labelLight
+            : themeToggle.dataset.labelDark;
+          if (nextLabel) themeToggle.setAttribute("aria-label", nextLabel);
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+          } catch {}
+        }
+      };
+
+      applyTheme(document.documentElement.classList.contains("dark"), false);
+
+      themeToggle?.addEventListener("click", () => {
+        const nextDark = !document.documentElement.classList.contains("dark");
+        applyTheme(nextDark, true);
+      });
+
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+        try {
+          const stored = localStorage.getItem("theme");
+          if (stored !== "light" && stored !== "dark") {
+            applyTheme(event.matches, false);
+          }
+        } catch {
+          applyTheme(event.matches, false);
+        }
+      });
+
+      // Expandable screenshots: [data-expand-shot] -> #screenshot-lightbox
+      const lightbox = document.getElementById("screenshot-lightbox") as HTMLDialogElement | null;
+      const lightboxImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxClose = document.getElementById("lightbox-close");
+      let lastShotTrigger: HTMLButtonElement | null = null;
+
+      if (lightbox && lightboxImg) {
+        document.querySelectorAll<HTMLButtonElement>("[data-expand-shot]").forEach((trigger) => {
+          trigger.addEventListener("click", () => {
+            const img = trigger.querySelector("img");
+            if (!img) return;
+            const isMobile = window.matchMedia("(max-width: 767px)").matches;
+            const src =
+              (isMobile && trigger.dataset.mobileSrc) ||
+              trigger.dataset.fullSrc ||
+              img.currentSrc ||
+              img.src;
+            lightboxImg.src = src;
+            lightboxImg.alt = img.alt;
+            if (lightboxCaption) {
+              const figcaption = trigger.closest("figure")?.querySelector("figcaption")?.textContent?.trim();
+              lightboxCaption.textContent = figcaption || img.alt;
+            }
+            lastShotTrigger = trigger;
+            lightbox.showModal();
+          });
+        });
+
+        lightboxClose?.addEventListener("click", () => lightbox.close());
+        lightbox.addEventListener("click", (event) => {
+          if (event.target === lightbox) lightbox.close();
+        });
+        lightbox.addEventListener("close", () => {
+          lightboxImg.removeAttribute("src");
+          if (lastShotTrigger?.isConnected) {
+            lastShotTrigger.focus();
+          }
+          lastShotTrigger = null;
+        });
+      }
     </script>
   </body>
 </html>

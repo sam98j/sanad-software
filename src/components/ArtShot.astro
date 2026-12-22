@@ -10,6 +10,7 @@ interface Props {
   sizes?: string;
   mobileSizes?: string;
   priority?: boolean;
+  expandable?: boolean;
   class?: string;
 }
 
@@ -22,38 +23,92 @@ const {
   sizes = "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw",
   mobileSizes = "100vw",
   priority = false,
+  expandable = true,
   class: className,
 } = Astro.props;
+
+const lang = Astro.params.lang === "ar" ? "ar" : "en";
+const expandLabel = lang === "ar" ? `تكبير الصورة: ${alt}` : `Expand screenshot: ${alt}`;
 
 const srcset = (base: string, widths: number[], ext: string) =>
   widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
 
 const landscapeFallback = `${landscape}-${landscapeWidths[landscapeWidths.length - 1]}.webp`;
+const portraitFallback = `${portrait}-${portraitWidths[portraitWidths.length - 1]}.webp`;
 ---
 
-<picture class:list={["block", className]}>
-  <source
-    media="(max-width: 767px)"
-    type="image/avif"
-    srcset={srcset(portrait, portraitWidths, "avif")}
-    sizes={mobileSizes}
-  />
-  <source
-    media="(max-width: 767px)"
-    type="image/webp"
-    srcset={srcset(portrait, portraitWidths, "webp")}
-    sizes={mobileSizes}
-  />
-  <source type="image/avif" srcset={srcset(landscape, landscapeWidths, "avif")} sizes={sizes} />
-  <source type="image/webp" srcset={srcset(landscape, landscapeWidths, "webp")} sizes={sizes} />
-  <img
-    src={landscapeFallback}
-    alt={alt}
-    width="1600"
-    height="1000"
-    loading={priority ? "eager" : "lazy"}
-    decoding="async"
-    fetchpriority={priority ? "high" : undefined}
-    class="block w-full h-auto"
-  />
-</picture>
+{
+  expandable ? (
+    <button
+      type="button"
+      data-expand-shot
+      data-full-src={landscapeFallback}
+      data-mobile-src={portraitFallback}
+      aria-label={expandLabel}
+      class:list={[
+        "group relative block w-full text-start cursor-zoom-in focus-visible:outline-2 focus-visible:outline-light-primary focus-visible:-outline-offset-2",
+        className,
+      ]}
+    >
+      <picture class="block">
+        <source
+          media="(max-width: 767px)"
+          type="image/avif"
+          srcset={srcset(portrait, portraitWidths, "avif")}
+          sizes={mobileSizes}
+        />
+        <source
+          media="(max-width: 767px)"
+          type="image/webp"
+          srcset={srcset(portrait, portraitWidths, "webp")}
+          sizes={mobileSizes}
+        />
+        <source type="image/avif" srcset={srcset(landscape, landscapeWidths, "avif")} sizes={sizes} />
+        <source type="image/webp" srcset={srcset(landscape, landscapeWidths, "webp")} sizes={sizes} />
+        <img
+          src={landscapeFallback}
+          alt={alt}
+          width="1600"
+          height="1000"
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          fetchpriority={priority ? "high" : undefined}
+          class="block w-full h-auto"
+        />
+      </picture>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-3 end-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface border border-light-outline-variant shadow-sm opacity-80 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-[120ms]"
+      >
+        <span class="material-symbols-outlined text-[18px]">open_in_full</span>
+      </span>
+    </button>
+  ) : (
+    <picture class:list={["block", className]}>
+      <source
+        media="(max-width: 767px)"
+        type="image/avif"
+        srcset={srcset(portrait, portraitWidths, "avif")}
+        sizes={mobileSizes}
+      />
+      <source
+        media="(max-width: 767px)"
+        type="image/webp"
+        srcset={srcset(portrait, portraitWidths, "webp")}
+        sizes={mobileSizes}
+      />
+      <source type="image/avif" srcset={srcset(landscape, landscapeWidths, "avif")} sizes={sizes} />
+      <source type="image/webp" srcset={srcset(landscape, landscapeWidths, "webp")} sizes={sizes} />
+      <img
+        src={landscapeFallback}
+        alt={alt}
+        width="1600"
+        height="1000"
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        fetchpriority={priority ? "high" : undefined}
+        class="block w-full h-auto"
+      />
+    </picture>
+  )
+}

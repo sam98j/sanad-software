@@ -160,3 +160,80 @@ test.describe("pricing", () => {
     await expect(prices.nth(2)).toHaveText("Custom");
   });
 });
+
+test.describe("theme switcher", () => {
+  test("toggles dark theme, updates colors, and persists across reload and navigation", async ({
+    page,
+  }) => {
+    await page.goto("/en/");
+    const toggle = page.locator("[data-theme-toggle]");
+    const html = page.locator("html");
+
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+
+    await toggle.click();
+
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(html).toHaveClass(/\bdark\b/);
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 16, 18)");
+
+    await page.reload();
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 16, 18)");
+
+    await page.goto("/ar/pricing/");
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 16, 18)");
+
+    await toggle.click();
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  });
+
+  test("respects prefers-color-scheme: dark when no preference is stored", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/en/");
+
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("[data-theme-toggle]")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 16, 18)");
+  });
+});
+
+test.describe("screenshot lightbox", () => {
+  test("expands PharmaTech screenshot in a dialog and closes via button", async ({ page }) => {
+    await page.goto("/en/projects/pharmatech-pharmacy-management-pos/");
+    const dialog = page.locator("#screenshot-lightbox");
+    const firstShot = page.locator("[data-expand-shot]").first();
+    const expectedAlt = await firstShot.locator("img").getAttribute("alt");
+
+    await expect(dialog).toBeHidden();
+    await firstShot.click();
+
+    await expect(dialog).toBeVisible();
+    await expect(page.locator("#lightbox-img")).toHaveAttribute("src", /-2880\.webp$/);
+    await expect(page.locator("#lightbox-img")).toHaveAttribute("alt", expectedAlt ?? "");
+
+    await page.locator("#lightbox-close").click();
+    await expect(dialog).toBeHidden();
+  });
+
+  test("expands Almeenu screenshot in Arabic and closes with Escape", async ({ page }) => {
+    await page.goto("/ar/projects/almeenu-digital-qr-menu/");
+    const dialog = page.locator("#screenshot-lightbox");
+    const firstShot = page.locator("[data-expand-shot]").first();
+
+    await firstShot.click();
+    await expect(dialog).toBeVisible();
+    await expect(page.locator("#lightbox-img")).toHaveAttribute("src", /-1600\.webp$/);
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  });
+});
