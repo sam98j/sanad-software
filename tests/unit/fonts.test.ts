@@ -72,4 +72,14 @@ describe("font loading", () => {
   it("loads the Material Symbols icon font", () => {
     expect(baseLayout).toContain("Material+Symbols+Outlined");
   });
+
+  it("loads Material Symbols in a low-priority cascade layer", () => {
+    // Google's icon stylesheet is unlayered and sets display/font-size on
+    // .material-symbols-outlined. Importing it into a layer keeps Tailwind's
+    // `hidden`, `dark:*` and text-size utilities able to override it.
+    expect(baseLayout).toMatch(
+      /@import\s+url\("https:\/\/fonts\.googleapis\.com\/css2\?family=Material\+Symbols\+Outlined[^"]*"\)\s+layer\([^)]+\)/,
+    );
+    expect(baseLayout).not.toMatch(/<link[^>]+family=Material\+Symbols\+Outlined/);
+  });
 });
