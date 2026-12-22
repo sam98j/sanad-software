@@ -169,9 +169,14 @@ test.describe("theme switcher", () => {
     const toggle = page.locator("[data-theme-toggle]");
     const html = page.locator("html");
 
+    const visibleIcon = toggle.locator(".material-symbols-outlined:visible");
+
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await expect(html).toHaveAttribute("data-theme", "light");
     await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(visibleIcon).toHaveCount(1);
+    await expect(visibleIcon).toHaveText("dark_mode");
+    await expect(visibleIcon).toHaveCSS("font-size", "18px");
 
     await toggle.click();
 
@@ -179,6 +184,8 @@ test.describe("theme switcher", () => {
     await expect(html).toHaveAttribute("data-theme", "dark");
     await expect(html).toHaveClass(/\bdark\b/);
     await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 16, 18)");
+    await expect(visibleIcon).toHaveCount(1);
+    await expect(visibleIcon).toHaveText("light_mode");
 
     await page.reload();
     await expect(html).toHaveAttribute("data-theme", "dark");
